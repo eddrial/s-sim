@@ -1,0 +1,16 @@
+# Unit: one prestige point. See README for what each column means.
+name,points,discount,noble,reserve,block,own_colour,mult_l1,mult_l2,mult_l3,starve
+Random,0,0,0,0,0,0,1,1,1,0
+Opportunist,1,0.5,0.3,0,0,0,1,1,1,0
+Engine (early),0.3,1.5,0.3,0,0,0,1,1,1,0
+Engine (late),1,0.2,0.5,0,0,0,1,1,1,0
+Rush,1,0.15,0.2,0.1,0,0,1,1,1,0
+Noble hunter,1,0.3,1.5,0,0,0,1,1,1,0
+Reserver,1,0.2,0.2,1,0,0,1,1,1,0
+Blocker,1,0.5,0.5,0.2,1,0,1,1,1,0
+Colour chain,1,0.3,0.2,0.2,0,1,1,1,1,0
+Middle game,1,0.3,0.3,0.1,0,0,1,1.5,0.5,0
+Adapter (level),1,0.5,0.5,0.2,0,0,1,1,1,0
+Dragon,1,0.4,0.2,0.1,0,0,1,1,1,0.5
+Gambler,1,0.3,0.2,0.5,0,0,1,1,1,0
+Magpie,0.5,0.3,0.2,0,0,2,1,1,1,0

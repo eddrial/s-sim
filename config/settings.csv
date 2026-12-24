@@ -1,0 +1,13 @@
+name,value
+# value kept per turn of waiting (15% lost per turn)
+decay,0.85
+# cards Engine buys before it switches to its late weights
+engine_switch,8
+# point gap at which Adapter changes style
+adapter_gap,3
+# moves kept at each step of the look-ahead
+beam,5
+# rounds before a game counts as stalled
+max_rounds,100
+# share of the second-best and later cards counted in a position's value
+breadth,0.1
