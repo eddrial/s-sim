@@ -1,92 +1,92 @@
 kind,a,b,games,wins_or_a_ahead,draws_or_b_ahead,stalls,rounds,l1,l2,l3,reserves,over2,blind,nobles,points,win_seat1,win_seat2,win_seat3,win_seat4
-player,Random,,19200,0,102,0,492241,84779,13801,309,72293,19200,14464,10,27943,0,0,0,0
-player,Opportunist,,19200,3107,136,0,470624,248456,47768,3591,801,0,0,27990,183279,769,807,790,741
-player,Engine,,19200,2485,128,0,472150,190478,48372,8590,70822,17584,0,17274,174480,625,631,655,574
-player,Rush,,19200,8737,194,0,475693,41422,44407,37072,83404,19200,0,295,255247,2190,2227,2208,2112
-player,Noble hunter,,19200,3166,140,0,475478,157491,52984,11740,77207,18647,0,12401,191268,788,844,783,751
-player,Reserver,,19200,6016,179,0,480588,49315,44513,32880,81251,19200,0,472,236433,1672,1596,1484,1264
-player,Blocker,,19200,2912,139,0,488615,115184,55280,16363,90952,19200,0,3850,194176,926,796,640,550
-player,Colour chain,,19200,6996,200,0,477181,77223,47650,31734,78959,19200,0,1925,241698,1964,1839,1633,1560
-player,Middle game,,19200,4384,182,0,483309,58040,97840,7250,64373,19196,0,1281,225379,1157,1042,1133,1052
-player,Adapter,,19200,6286,143,0,478895,94348,48313,27823,78164,19200,0,3134,228176,1714,1609,1538,1425
-player,Dragon,,19200,9495,158,0,476184,46959,43442,37706,83024,19199,0,443,258980,2412,2372,2409,2302
-player,Gambler,,19200,5960,154,0,478857,56319,45320,33260,78626,19200,60688,628,236296,1612,1536,1475,1337
-player,Magpie,,19200,2357,141,0,478721,123034,57557,14063,77063,18992,0,3418,186164,580,586,577,614
-pair,Random,Opportunist,4800,87,4713
-pair,Random,Engine,4800,89,4711
-pair,Random,Rush,4800,2,4797
-pair,Random,Noble hunter,4800,37,4763
-pair,Random,Reserver,4800,6,4794
-pair,Random,Blocker,4800,30,4769
-pair,Random,Colour chain,4800,5,4795
-pair,Random,Middle game,4800,3,4797
-pair,Random,Adapter,4800,9,4791
-pair,Random,Dragon,4800,2,4797
-pair,Random,Gambler,4800,5,4795
-pair,Random,Magpie,4800,51,4749
-pair,Opportunist,Engine,4800,2404,2372
-pair,Opportunist,Rush,4800,950,3850
-pair,Opportunist,Noble hunter,4800,1956,2829
-pair,Opportunist,Reserver,4800,1218,3582
-pair,Opportunist,Blocker,4800,2091,2708
-pair,Opportunist,Colour chain,4800,1143,3657
-pair,Opportunist,Middle game,4800,1496,3304
-pair,Opportunist,Adapter,4800,1348,3452
-pair,Opportunist,Dragon,4800,931,3869
-pair,Opportunist,Gambler,4800,1232,3568
-pair,Opportunist,Magpie,4800,2135,2662
-pair,Engine,Rush,4800,745,4053
-pair,Engine,Noble hunter,4800,1879,2867
-pair,Engine,Reserver,4800,1097,3701
-pair,Engine,Blocker,4800,1963,2825
-pair,Engine,Colour chain,4800,956,3838
-pair,Engine,Middle game,4800,1235,3559
-pair,Engine,Adapter,4800,1182,3606
-pair,Engine,Dragon,4800,711,4088
-pair,Engine,Gambler,4800,1050,3748
-pair,Engine,Magpie,4800,2022,2749
-pair,Rush,Noble hunter,4800,3901,893
-pair,Rush,Reserver,4800,3001,1720
-pair,Rush,Blocker,4800,3912,853
-pair,Rush,Colour chain,4800,2848,1900
-pair,Rush,Middle game,4800,3364,1400
-pair,Rush,Adapter,4800,3178,1589
-pair,Rush,Dragon,4800,2185,2554
-pair,Rush,Gambler,4800,2981,1764
-pair,Rush,Magpie,4800,3991,791
-pair,Noble hunter,Reserver,4800,1279,3509
-pair,Noble hunter,Blocker,4800,2283,2474
-pair,Noble hunter,Colour chain,4800,1204,3577
-pair,Noble hunter,Middle game,4800,1536,3244
-pair,Noble hunter,Adapter,4800,1475,3293
-pair,Noble hunter,Dragon,4800,924,3872
-pair,Noble hunter,Gambler,4800,1282,3507
-pair,Noble hunter,Magpie,4800,2451,2307
-pair,Reserver,Blocker,4800,3465,1309
-pair,Reserver,Colour chain,4800,2274,2478
-pair,Reserver,Middle game,4800,2831,1921
-pair,Reserver,Adapter,4800,2626,2149
-pair,Reserver,Dragon,4800,1601,3145
-pair,Reserver,Gambler,4800,2341,2379
-pair,Reserver,Magpie,4800,3696,1090
-pair,Blocker,Colour chain,4800,1226,3544
-pair,Blocker,Middle game,4800,1739,2995
-pair,Blocker,Adapter,4800,1495,3273
-pair,Blocker,Dragon,4800,775,4004
-pair,Blocker,Gambler,4800,1296,3464
-pair,Blocker,Magpie,4800,2692,2060
-pair,Colour chain,Middle game,4800,2900,1821
-pair,Colour chain,Adapter,4800,2676,2067
-pair,Colour chain,Dragon,4800,1757,2997
-pair,Colour chain,Gambler,4800,2514,2233
-pair,Colour chain,Magpie,4800,3710,1051
-pair,Middle game,Adapter,4800,2259,2481
-pair,Middle game,Dragon,4800,1235,3520
-pair,Middle game,Gambler,4800,1990,2729
-pair,Middle game,Magpie,4800,3335,1417
-pair,Adapter,Dragon,4800,1465,3307
-pair,Adapter,Gambler,4800,2200,2565
-pair,Adapter,Magpie,4800,3404,1351
-pair,Dragon,Gambler,4800,3129,1631
-pair,Dragon,Magpie,4800,4040,737
-pair,Gambler,Magpie,4800,3575,1198
+player,Random,,28880,0,148,0,740514,127839,20571,471,108658,28880,21688,12,41657,0,0,0,0
+player,Opportunist,,28880,4662,208,0,707783,373511,71900,5376,1222,0,0,42063,275569,1183,1222,1159,1098
+player,Engine,,28880,3730,199,0,710167,286363,72772,12988,106667,26449,0,26020,262864,948,954,966,862
+player,Rush,,28880,13180,287,0,715545,62526,66937,55651,125452,28879,0,452,384234,3335,3347,3295,3203
+player,Noble hunter,,28880,4788,213,0,715271,236840,79882,17496,116047,28084,0,18642,287475,1186,1295,1165,1142
+player,Reserver,,28880,9122,266,0,722714,74128,67077,49520,122231,28880,0,692,356261,2533,2438,2210,1941
+player,Blocker,,28880,4384,205,0,735135,173804,82866,24645,136966,28880,0,5858,292126,1388,1187,953,856
+player,Colour chain,,28880,10526,292,0,717902,116134,71831,47760,118694,28880,0,2937,363819,2969,2734,2478,2345
+player,Middle game,,28880,6695,271,0,726840,87517,147108,10976,96832,28875,0,1971,339283,1715,1640,1714,1626
+player,Adapter,,28880,9322,223,0,720230,142053,72617,41798,117704,28879,0,4606,342553,2559,2384,2283,2096
+player,Dragon,,28880,14229,254,0,716553,70681,65471,56629,124817,28877,0,686,389372,3610,3571,3567,3481
+player,Gambler,,28880,8988,251,0,720108,84803,68260,50038,118166,28880,91272,943,355682,2407,2362,2186,2033
+player,Magpie,,28880,3477,211,0,719798,184865,86666,21082,116023,28559,0,5063,279799,881,855,856,885
+pair,Random,Opportunist,7220,131,7089
+pair,Random,Engine,7220,119,7101
+pair,Random,Rush,7220,3,7216
+pair,Random,Noble hunter,7220,54,7166
+pair,Random,Reserver,7220,11,7208
+pair,Random,Blocker,7220,51,7168
+pair,Random,Colour chain,7220,8,7212
+pair,Random,Middle game,7220,3,7217
+pair,Random,Adapter,7220,15,7205
+pair,Random,Dragon,7220,4,7215
+pair,Random,Gambler,7220,6,7214
+pair,Random,Magpie,7220,75,7144
+pair,Opportunist,Engine,7220,3573,3609
+pair,Opportunist,Rush,7220,1447,5773
+pair,Opportunist,Noble hunter,7220,2956,4245
+pair,Opportunist,Reserver,7220,1793,5427
+pair,Opportunist,Blocker,7220,3139,4078
+pair,Opportunist,Colour chain,7220,1746,5474
+pair,Opportunist,Middle game,7220,2242,4978
+pair,Opportunist,Adapter,7220,2074,5145
+pair,Opportunist,Dragon,7220,1409,5811
+pair,Opportunist,Gambler,7220,1831,5389
+pair,Opportunist,Magpie,7220,3221,3996
+pair,Engine,Rush,7220,1153,6065
+pair,Engine,Noble hunter,7220,2788,4342
+pair,Engine,Reserver,7220,1607,5611
+pair,Engine,Blocker,7220,2924,4270
+pair,Engine,Colour chain,7220,1415,5795
+pair,Engine,Middle game,7220,1848,5361
+pair,Engine,Adapter,7220,1813,5389
+pair,Engine,Dragon,7220,1083,6135
+pair,Engine,Gambler,7220,1565,5653
+pair,Engine,Magpie,7220,3042,4130
+pair,Rush,Noble hunter,7220,5867,1344
+pair,Rush,Reserver,7220,4512,2595
+pair,Rush,Blocker,7220,5903,1272
+pair,Rush,Colour chain,7220,4279,2869
+pair,Rush,Middle game,7220,5061,2106
+pair,Rush,Adapter,7220,4782,2384
+pair,Rush,Dragon,7220,3299,3816
+pair,Rush,Gambler,7220,4514,2623
+pair,Rush,Magpie,7220,6039,1160
+pair,Noble hunter,Reserver,7220,1866,5338
+pair,Noble hunter,Blocker,7220,3422,3734
+pair,Noble hunter,Colour chain,7220,1825,5365
+pair,Noble hunter,Middle game,7220,2309,4872
+pair,Noble hunter,Adapter,7220,2231,4941
+pair,Noble hunter,Dragon,7220,1374,5838
+pair,Noble hunter,Gambler,7220,1920,5281
+pair,Noble hunter,Magpie,7220,3693,3456
+pair,Reserver,Blocker,7220,5196,1977
+pair,Reserver,Colour chain,7220,3444,3713
+pair,Reserver,Middle game,7220,4250,2890
+pair,Reserver,Adapter,7220,4017,3165
+pair,Reserver,Dragon,7220,2426,4705
+pair,Reserver,Gambler,7220,3521,3583
+pair,Reserver,Magpie,7220,5591,1607
+pair,Blocker,Colour chain,7220,1876,5293
+pair,Blocker,Middle game,7220,2602,4524
+pair,Blocker,Adapter,7220,2238,4935
+pair,Blocker,Dragon,7220,1205,5985
+pair,Blocker,Gambler,7220,1962,5203
+pair,Blocker,Magpie,7220,4014,3133
+pair,Colour chain,Middle game,7220,4331,2780
+pair,Colour chain,Adapter,7220,4097,3044
+pair,Colour chain,Dragon,7220,2636,4514
+pair,Colour chain,Gambler,7220,3764,3369
+pair,Colour chain,Magpie,7220,5609,1555
+pair,Middle game,Adapter,7220,3432,3704
+pair,Middle game,Dragon,7220,1928,5224
+pair,Middle game,Gambler,7220,2958,4147
+pair,Middle game,Magpie,7220,5050,2101
+pair,Adapter,Dragon,7220,2168,5009
+pair,Adapter,Gambler,7220,3284,3882
+pair,Adapter,Magpie,7220,5131,2024
+pair,Dragon,Gambler,7220,4675,2467
+pair,Dragon,Magpie,7220,6091,1097
+pair,Gambler,Magpie,7220,5373,1804
