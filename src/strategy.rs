@@ -52,7 +52,8 @@ impl Config {
             ENGINE if st.ncards[me] < self.engine_switch => self.row("Engine (early)"),
             ENGINE => self.row("Engine (late)"),
             ADAPTER => {
-                let gap = st.pts[me] - st.pts[1 - me];
+                let best = (0..st.n).filter(|&p| p != me).map(|p| st.pts[p]).max().unwrap();
+                let gap = st.pts[me] - best;
                 self.row(if gap >= self.adapter_gap { "Rush" }
                     else if gap <= -self.adapter_gap { "Blocker" } else { "Adapter (level)" })
             }
@@ -202,17 +203,16 @@ impl<'a> View<'a> {
         }
         ret
     }
-    /// All sensible moves, scored one turn deep. `rival` is used only by strategies that block.
-    fn options(&self, st: &State, rival: Option<&View>) -> Vec<Option_> {
+    /// All sensible moves, scored one turn deep. `rivals` matter only to strategies that block.
+    fn options(&self, st: &State, rivals: &[View]) -> Vec<Option_> {
         let mut out: Vec<Option_> = Vec::with_capacity(40);
         let nb = self.nobles(st);
-        let rnb = rival.map(|r| r.nobles(st));
+        let rnb: Vec<_> = if self.w.block > 0.0 { rivals.iter().map(|r| r.nobles(st)).collect() } else { vec![] };
         let block = |slot: usize, c: &Card| -> f64 {
-            match (rival, &rnb) {
-                (Some(r), Some(n)) if self.w.block > 0.0 && slot < 12 && r.turns(st, c) == 0 =>
-                    self.w.block * r.card(st, c, n),
-                _ => 0.0,
-            }
+            // Worth of the card to whichever rival wants it most and can buy it now.
+            if slot >= 12 { return 0.0; }
+            rivals.iter().zip(&rnb).filter(|(r, _)| r.turns(st, c) == 0)
+                .map(|(r, n)| self.w.block * r.card(st, c, n)).fold(0.0, f64::max)
         };
         let mut push = |gain: f64, fixed: f64, mv: Move, s: State| {
             // A win can also come from a noble left over from last turn, which `card` does not see.
@@ -250,27 +250,30 @@ impl<'a> View<'a> {
         out
     }
     /// Value of the best line from here, `turns` own turns deep.
-    fn search(&self, st: &State, turns: usize, rival: Option<&View>, replies: bool) -> f64 {
-        let mut o = self.options(st, rival);
+    fn search(&self, st: &State, turns: usize, rivals: &[View], replies: bool) -> f64 {
+        let mut o = self.options(st, rivals);
         if turns == 1 { return o.iter().map(|x| x.score).fold(f64::MIN, f64::max).max(0.0); }
         sort(&mut o);
-        o.iter().take(self.cfg.beam).map(|x| self.follow(x, turns, rival, replies)).fold(0.0, f64::max)
+        o.iter().take(self.cfg.beam).map(|x| self.follow(x, turns, rivals, replies)).fold(0.0, f64::max)
     }
-    fn follow(&self, o: &Option_, turns: usize, rival: Option<&View>, replies: bool) -> f64 {
+    fn follow(&self, o: &Option_, turns: usize, rivals: &[View], replies: bool) -> f64 {
         if o.st.pts[self.me] >= 15 { return o.gain; }
         let mut st = o.st;
         let mut v = o.gain;
-        match rival {
-            Some(r) if replies => {
-                // The rival's best reply. Its gain counts against us only if we care about blocking.
-                if let Some(b) = r.options(&st, None).into_iter().max_by(|a, b| a.score.total_cmp(&b.score)) {
-                    v -= self.w.block * b.gain;
+        if replies {
+            // Each rival's best reply, in turn order. The biggest gain counts against us, if we care about blocking.
+            let mut worst: f64 = 0.0;
+            for r in rivals {
+                if let Some(b) = r.options(&st, &[]).into_iter().max_by(|a, b| a.score.total_cmp(&b.score)) {
+                    worst = worst.max(b.gain);
                     st = b.st;
                 }
             }
-            _ => v += o.fixed,
+            v -= self.w.block * worst;
+        } else {
+            v += o.fixed;
         }
-        v + self.cfg.decay * self.search(&st, turns - 1, rival, replies)
+        v + self.cfg.decay * self.search(&st, turns - 1, rivals, replies)
     }
 }
 fn sort(o: &mut [Option_]) { o.sort_by(|a, b| b.score.total_cmp(&a.score)); }
@@ -313,8 +316,9 @@ pub fn choose(d: &Data, cfg: &Config, pl: &Player, t: &Table, me: usize, plan: P
     if pl.strat == RANDOM { return random_move(d, t, me, rng); }
     let st = &t.st;
     let view = View::new(d, cfg, cfg.weights(pl.strat, st, me), st, me, &pl.own, true);
-    // Everyone assumes the rival plays like Adapter. Blind reserves stay hidden from this view.
-    let rival = View::new(d, cfg, cfg.weights(ADAPTER, st, 1 - me), st, 1 - me, &[false; 5], false);
+    // Everyone assumes the rivals play like Adapter. Blind reserves stay hidden from these views.
+    let rivals: Vec<View> = (1..st.n).map(|k| (me + k) % st.n)
+        .map(|p| View::new(d, cfg, cfg.weights(ADAPTER, st, p), st, p, &[false; 5], false)).collect();
 
     if pl.strat == GAMBLER && st.free_reserve(me).is_some() && st.sup[5] > 0 && !t.decks[2].is_empty() {
         // Blind level 3 reserve while gold lasts, unless a card with points is affordable now.
@@ -325,14 +329,14 @@ pub fn choose(d: &Data, cfg: &Config, pl: &Player, t: &Table, me: usize, plan: P
             s.grab_gold(me);
             let mv = Move::Blind { level: 2, ret: view.trim(&mut s) };
             // ... or unless some other move wins on the spot.
-            if !view.options(st, None).iter().any(|x| x.gain >= WIN) { return mv; }
+            if !view.options(st, &[]).iter().any(|x| x.gain >= WIN) { return mv; }
         }
     }
-    let mut o = view.options(st, Some(&rival));
+    let mut o = view.options(st, &rivals);
     if o.is_empty() { return Move::Pass; }
     for x in o.iter_mut() { x.score += rng.unit() * 1e-6; } // break ties at random, not by colour order
-    // Second player's last turn: the rival already has 15, so only points now can help.
-    if me == 1 && st.pts[0] >= 15 {
+    // Our last turn: someone earlier in the round already has 15, so only points now can help.
+    if st.pts[..me].iter().any(|&x| x >= 15) {
         for x in o.iter_mut() { x.score += 1000.0 * x.st.pts[me] as f64; }
         sort(&mut o);
         return o[0].mv;
@@ -362,7 +366,7 @@ pub fn choose(d: &Data, cfg: &Config, pl: &Player, t: &Table, me: usize, plan: P
     if plan.own_turns == 1 { return o[0].mv; }
     let (mut best, mut mv) = (f64::MIN, o[0].mv);
     for x in o.iter().take(cfg.beam) {
-        let v = view.follow(x, plan.own_turns, Some(&rival), plan.replies);
+        let v = view.follow(x, plan.own_turns, &rivals, plan.replies);
         if v > best { best = v; mv = x.mv; }
     }
     mv

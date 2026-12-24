@@ -1,3 +1,4 @@
+mod four;
 mod game;
 mod strategy;
 use game::*;
@@ -10,21 +11,21 @@ use strategy::*;
 /// What one seat did in one game.
 #[derive(Clone, Copy, Default)]
 struct Print { levels: [u32; 3], reserves: u32, blind: u32, nobles: u32, pts: u32, turns: u32 }
-struct Outcome { winner: Option<usize>, stalled: bool, rounds: u32, print: [Print; 2] }
+struct Outcome { winner: Option<usize>, stalled: bool, rounds: u32, print: [Print; 4], key: [i32; 4] }
 
-fn audit(d: &Data, t: &Table, bought: &[Vec<u8>; 2]) {
+fn audit(d: &Data, t: &Table, bought: &[Vec<u8>; 4]) {
     let s = &t.st;
     for i in 0..6 {
-        assert_eq!(s.sup[i] + s.tok[0][i] + s.tok[1][i], if i == 5 { 5 } else { 4 }, "tokens of {} do not add up", COL[i]);
-        assert!(s.sup[i] >= 0 && s.tok[0][i] >= 0 && s.tok[1][i] >= 0);
+        assert_eq!(s.sup[i] + s.tok.iter().map(|t| t[i]).sum::<i8>(), if i == 5 { 5 } else { pile(s.n) }, "tokens of {} do not add up", COL[i]);
+        assert!(s.sup[i] >= 0 && s.tok.iter().all(|t| t[i] >= 0));
     }
     let mut seen = vec![0; 90];
-    let table = s.board.iter().chain(s.res[0].iter()).chain(s.res[1].iter()).filter(|&&c| c != NONE);
+    let table = s.board.iter().chain(s.res.iter().flatten()).filter(|&&c| c != NONE);
     for &c in table.chain(t.decks.iter().flatten()).chain(bought.iter().flatten()) { seen[c as usize] += 1; }
     assert!(seen.iter().all(|&n| n == 1), "a card is lost or duplicated");
-    let gone = s.nobles.iter().filter(|&&n| n == NONE).count() as i32;
+    let gone = s.nobles.iter().filter(|&&n| n == NONE).count() as i32 - (4 - s.n as i32);
     let mut noble_pts = 0;
-    for p in 0..2 {
+    for p in 0..4 {
         assert!(total(&s.tok[p]) <= 10, "more than 10 tokens");
         let (mut bon, mut pts) = ([0; 5], 0);
         for &c in &bought[p] { bon[d.cards[c as usize].bonus] += 1; pts += d.cards[c as usize].pts as i32; }
@@ -45,20 +46,21 @@ fn gems(t: &[i8]) -> String {
     if v.is_empty() { "nothing".into() } else { v.join(", ") }
 }
 
-fn play(d: &Data, cfg: &Config, strat: [usize; 2], plan: Plan, deck: u64, salt: u64, check: bool, mut log: Option<&mut String>) -> Outcome {
-    let mut t = Table::deal(d, &mut Rng::new(deck));
+fn play(d: &Data, cfg: &Config, strat: &[usize], plan: Plan, deck: u64, salt: u64, check: bool, mut log: Option<&mut String>) -> Outcome {
+    let n = strat.len();
+    let mut t = Table::deal(d, n, &mut Rng::new(deck));
     let mut rng = Rng::new(deck.wrapping_mul(1_000_003) ^ salt.wrapping_mul(0xA24B_AED4_963E_E407));
-    let players = [Player::new(strat[0], d, &t.st, &mut rng), Player::new(strat[1], d, &t.st, &mut rng)];
-    let mut pr = [Print::default(); 2];
-    let mut bought: [Vec<u8>; 2] = Default::default();
+    let players: Vec<Player> = strat.iter().map(|&s| Player::new(s, d, &t.st, &mut rng)).collect();
+    let mut pr = [Print::default(); 4];
+    let mut bought: [Vec<u8>; 4] = Default::default();
     macro_rules! say { ($($a:tt)*) => { if let Some(l) = log.as_deref_mut() { l.push_str(&format!($($a)*)); l.push('\n'); } } }
-    for p in 0..2 {
+    for p in 0..n {
         let f = players[p].favourites();
-        say!("- {}: **{}**{}", ["First", "Second"][p], NAMES[strat[p]],
+        say!("- {}: **{}**{}", ["First", "Second", "Third", "Fourth"][p], NAMES[strat[p]],
             if f.is_empty() { String::new() } else { format!(" (colours: {})", f.join(" + ")) });
     }
     say!("\n**Nobles**\n");
-    for &n in &t.st.nobles { let n = &d.nobles[n as usize]; say!("- {}: {}", n.name, gems(&n.req)); }
+    for &n in t.st.nobles.iter().filter(|&&x| x != NONE) { let n = &d.nobles[n as usize]; say!("- {}: {}", n.name, gems(&n.req)); }
     say!("\n**Opening table**\n");
     for &c in &t.st.board { say!("- {}", name(d, c)); }
     let (mut round, mut stalled) = (0, false);
@@ -67,7 +69,7 @@ fn play(d: &Data, cfg: &Config, strat: [usize; 2], plan: Plan, deck: u64, salt: 
         if round > cfg.max_rounds { stalled = true; round -= 1; break; }
         say!("\n### Round {round}\n");
         let mut passes = 0;
-        for p in 0..2 {
+        for p in 0..n {
             let m = choose(d, cfg, &players[p], &t, p, plan, &mut rng);
             let id = match m { Move::Buy(s) => t.st.card_at(p, s), Move::Reserve { slot, .. } => t.st.board[slot], _ => NONE };
             let could_win = check && strat[p] != RANDOM && (0..15).any(|s| {
@@ -101,16 +103,19 @@ fn play(d: &Data, cfg: &Config, strat: [usize; 2], plan: Plan, deck: u64, salt: 
             if check { audit(d, &t, &bought); }
         }
         if t.st.pts.iter().any(|&x| x >= 15) { break; }
-        if passes == 2 { stalled = true; break; }
+        if passes == n { stalled = true; break; }
     }
     let s = &t.st;
-    for p in 0..2 { pr[p].pts = s.pts[p] as u32; }
+    for p in 0..n { pr[p].pts = s.pts[p] as u32; }
     // Most points; then fewest cards; then a draw.
-    let key = |p: usize| (s.pts[p] as i32, -(s.ncards[p] as i32));
-    let winner = if stalled || key(0) == key(1) { None } else if key(0) > key(1) { Some(0) } else { Some(1) };
-    say!("\n**Result:** {} {} – {} {}, {} after {} rounds.", NAMES[strat[0]], s.pts[0], s.pts[1], NAMES[strat[1]],
-        match winner { Some(w) => format!("{} ({}) wins", NAMES[strat[w]], ["first", "second"][w]), None => if stalled { "stalled: draw".into() } else { "draw".into() } }, round);
-    Outcome { winner, stalled, rounds: round, print: pr }
+    let mut key = [i32::MIN; 4];
+    for p in 0..n { key[p] = s.pts[p] as i32 * 1000 - s.ncards[p] as i32; }
+    let top = *key.iter().max().unwrap();
+    let winner = if stalled || key.iter().filter(|&&k| k == top).count() > 1 { None } else { key.iter().position(|&k| k == top) };
+    let score: Vec<String> = (0..n).map(|p| format!("{} {}", NAMES[strat[p]], s.pts[p])).collect();
+    say!("\n**Result:** {}: {} after {} rounds.", score.join(", "),
+        match winner { Some(w) => format!("{} (seat {}) wins", NAMES[strat[w]], w + 1), None => if stalled { "stalled: draw".into() } else { "draw".into() } }, round);
+    Outcome { winner, stalled, rounds: round, print: pr, key }
 }
 
 /// Running totals for one pairing (a, b) with a <= b.
@@ -198,7 +203,7 @@ fn run(d: &Data, cfg: &Config, set: &str, games: u64, out: &str, every: u64, che
                 let deck = batch * 10 + g; // the same decks for every pairing and every set
                 for seat in 0..2 {
                     let s = if seat == 0 { [a, b] } else { [b, a] };
-                    c.add(&play(d, cfg, s, plan, deck, (k * 2 + seat) as u64 + 1, check, None), seat);
+                    c.add(&play(d, cfg, &s, plan, deck, (k * 2 + seat) as u64 + 1, check, None), seat);
                 }
             }
             fresh.lock().unwrap()[k] = c;
@@ -219,17 +224,20 @@ fn main() {
     let cfg = Config::load(&get("config", "config"));
     let set = get("set", "S1");
     match args.first().map(|s| s.as_str()) {
+        Some("run4") => four::run(&d, &cfg, &set, get("games", "1000").parse().unwrap(), &get("out", "results.csv"),
+            get("every", "300").parse().unwrap(), get("check", "no") == "yes"),
         Some("run") => run(&d, &cfg, &set, get("games", "1000").parse().unwrap(), &get("out", "results.csv"),
             get("every", "300").parse().unwrap(), get("check", "no") == "yes"),
         Some("log") => {
             let find = |n: String| NAMES.iter().position(|x| x.eq_ignore_ascii_case(&n)).unwrap_or_else(|| panic!("no strategy called {n}"));
-            let s = [find(get("a", "Engine")), find(get("b", "Rush"))];
+            let mut s = vec![find(get("a", "Engine")), find(get("b", "Rush"))];
+            for k in ["c", "d"] { if let Some(x) = opt.get(k) { s.push(find(x.to_string())); } }
             let deck: u64 = get("deck", "1").parse().unwrap();
-            let mut l = format!("# {} v {}: set {set}, deck {deck}\n\n", NAMES[s[0]], NAMES[s[1]]);
-            play(&d, &cfg, s, plan_of(&set), deck, 1, true, Some(&mut l));
+            let mut l = format!("# {}: set {set}, deck {deck}\n\n", s.iter().map(|&x| NAMES[x]).collect::<Vec<_>>().join(" v "));
+            play(&d, &cfg, &s, plan_of(&set), deck, 1, true, Some(&mut l));
             println!("{l}");
         }
-        _ => println!("s-sim run --set=S1 --games=1000 --out=results.csv --every=300 [--check=yes]\ns-sim log --a=Engine --b=Rush --set=S2 --deck=1"),
+        _ => println!("s-sim run --set=S1 --games=1000 --out=results.csv --every=300 [--check=yes]\ns-sim run4 (same options, four players)\ns-sim log --a=Engine --b=Rush --set=S2 --deck=1"),
     }
 }
 
@@ -237,8 +245,8 @@ fn main() {
 mod tests {
     use super::*;
     fn blank() -> State {
-        State { sup: [4, 4, 4, 4, 4, 5], tok: [[0; 6]; 2], bon: [[0; 5]; 2], pts: [0; 2], ncards: [0; 2],
-            res: [[NONE; 3]; 2], hidden: [[false; 3]; 2], board: [NONE; 12], nobles: [NONE; 3] }
+        State { n: 2, sup: [4, 4, 4, 4, 4, 5], tok: [[0; 6]; 4], bon: [[0; 5]; 4], pts: [0; 4], ncards: [0; 4],
+            res: [[NONE; 3]; 4], hidden: [[false; 3]; 4], board: [NONE; 12], nobles: [NONE; 5] }
     }
     #[test]
     fn card_data() {
@@ -279,21 +287,30 @@ mod tests {
     fn only_one_noble_per_turn() {
         let d = Data::load();
         let mut s = blank();
-        s.nobles = [0, 3, NONE]; // Mary Stuart (green, red) and Suleiman (blue, green)
+        s.nobles = [0, 3, NONE, NONE, NONE]; // Mary Stuart (green, red) and Suleiman (blue, green)
         s.bon[0] = [0, 4, 3, 4, 0];
         let c = d.cards.iter().position(|c| c.level == 1 && c.bonus == 2 && c.pts == 0).unwrap();
         s.board[0] = c as u8;
         s.tok[0] = [2, 0, 0, 0, 2, 0]; s.sup = [2, 4, 4, 4, 2, 5];
         s.apply(&d, 0, &Move::Buy(0));
         assert_eq!(s.pts[0], 3);
-        assert_eq!(s.nobles.iter().filter(|&&n| n == NONE).count(), 2);
+        assert_eq!(s.nobles.iter().filter(|&&n| n == NONE).count(), 4);
+    }
+    #[test]
+    fn four_player_tables_are_balanced() {
+        let mut met = [[0; 13]; 13];
+        for t in four::tables() { for a in t { for b in t { met[a][b] += 1; } } }
+        for a in 0..13 { for b in 0..13 { assert_eq!(met[a][b], if a == b { 4 } else { 1 }); } }
+        let d = Data::load();
+        let t = Table::deal(&d, 4, &mut Rng::new(1));
+        assert_eq!((t.st.sup, t.st.nobles.iter().filter(|&&n| n != NONE).count()), ([7, 7, 7, 7, 7, 5], 5));
     }
     #[test]
     fn games_audit_and_repeat() {
         let (d, cfg) = (Data::load(), Config::load("config"));
         for set in ["S1", "R1"] { for a in 0..13 { for b in 0..13 {
-            let o = play(&d, &cfg, [a, b], plan_of(set), (a * 13 + b) as u64, 7, true, None);
-            let q = play(&d, &cfg, [a, b], plan_of(set), (a * 13 + b) as u64, 7, true, None);
+            let o = play(&d, &cfg, &[a, b], plan_of(set), (a * 13 + b) as u64, 7, true, None);
+            let q = play(&d, &cfg, &[a, b], plan_of(set), (a * 13 + b) as u64, 7, true, None);
             assert_eq!((o.winner, o.rounds), (q.winner, q.rounds));
         }}}
     }

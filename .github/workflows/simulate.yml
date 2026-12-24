@@ -2,8 +2,13 @@ name: Simulate
 on:
   workflow_dispatch:
     inputs:
+      players:
+        description: Players at the table
+        type: choice
+        options: ["2", "4"]
+        default: "4"
       games:
-        description: Games per pairing (a multiple of 20)
+        description: Games per pairing, or meetings per pair with 4 players (a multiple of 20)
         default: "10000"
       resume:
         description: Continue the last run? Only if weights and code are unchanged
@@ -13,22 +18,32 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: simulate
+  group: simulate-${{ inputs.players }}
 jobs:
   prepare:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Create the results branch if needed
+      - name: Create the results branch, or add the 4-player links to it
         run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if ! git ls-remote --exit-code --heads origin results; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git switch --orphan results
             printf '# Results\n\nUpdated every 5 minutes during a run.\n\n- [S1](S1.md): one turn ahead\n- [S2](S2.md): us-us\n- [S3](S3.md): us-us-us\n- [R1](R1.md): us-them-us\n- [R2](R2.md): us-them-us-them-us\n' > README.md
             git add README.md
             git commit -qm "Start results branch"
             git push origin results
+          fi
+          git fetch origin results
+          git switch --detach -f origin/results
+          if ! grep -q P4-S1 README.md; then
+            printf '\n## 4 players\n\n- [S1](P4-S1.md)\n- [S2](P4-S2.md)\n- [S3](P4-S3.md)\n- [R1](P4-R1.md)\n- [R2](P4-R2.md)\n' >> README.md
+            git commit -qam "Link the 4-player tables"
+            for try in 1 2 3 4 5; do
+              git push origin HEAD:results && break
+              git fetch origin results && git rebase origin/results
+            done
           fi
   simulate:
     needs: prepare
@@ -46,7 +61,8 @@ jobs:
         env:
           GAMES: ${{ inputs.games }}
           RESUME: ${{ inputs.resume }}
+          PLAYERS: ${{ inputs.players }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          tools/publish.sh "${{ matrix.set }}" "$GAMES" "$RESUME"
+          tools/publish.sh "${{ matrix.set }}" "$GAMES" "$RESUME" 300 "$PLAYERS"

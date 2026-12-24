@@ -1,6 +1,6 @@
 # s-sim
 
-Plays 2-player Splendor against itself to see which strategies win. Thirteen strategies, every pairing including self-play, five ways of looking ahead.
+Plays Splendor against itself, with 2 or 4 players, to see which strategies win. Thirteen strategies, five ways of looking ahead.
 
 ## Run it
 
@@ -21,7 +21,18 @@ One game in words: `cargo run --release -- log --a=Engine --b=Rush --set=S2 --de
 
 In S sets the opponent stands still while a player plans. In R sets it makes its best single reply, assumed to play like Adapter. The best 5 moves are followed at each step. Cards that would refill the table are unknown while planning.
 
-## Reading the tables
+## Four players
+
+Files starting `P4-`. The table has 7 tokens per colour, 5 gold and 5 nobles.
+
+- The 13 strategies are dealt onto 13 tables of four so that every pair meets exactly once. Line-ups are reshuffled for each batch, and each table is played four times on the same deck, moving everyone round one seat.
+- **Wins %** is the share of games won outright; 25% is average. The matrix shows how often the row finishes above the column when both are at the table. A draw counts as a win for nobody.
+- Blocker looks at whichever opponent wants a card most. Adapter compares itself with the best opponent.
+- In R sets all three opponents reply, in turn order, between a player's own turns.
+
+One game in words: [example](examples/four-player-S2.md).
+
+## Reading the 2-player tables
 
 - Each cell is the share of games the row wins against the column. **A draw counts as a loss for both**, so a pair can add up to less than 100%.
 - Each deck is played twice with seats swapped, and every pairing and set uses the same decks.

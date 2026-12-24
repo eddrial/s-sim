@@ -1,4 +1,4 @@
-//! Rules of 2-player Splendor. No strategy lives here.
+//! Rules of Splendor for 2 to 4 players. No strategy lives here.
 //! Colour order everywhere: 0 white, 1 blue, 2 green, 3 red, 4 black, 5 gold.
 
 pub const NONE: u8 = 255; // empty slot
@@ -68,15 +68,16 @@ impl Data {
 /// Everything on the table. The decks are kept apart so a look-ahead cannot see them.
 #[derive(Clone, Copy, PartialEq, Debug)]
 pub struct State {
+    pub n: usize, // players; seats beyond this stay empty
     pub sup: [i8; 6],
-    pub tok: [[i8; 6]; 2],
-    pub bon: [[i8; 5]; 2],
-    pub pts: [i8; 2],
-    pub ncards: [u8; 2],
-    pub res: [[u8; 3]; 2],
-    pub hidden: [[bool; 3]; 2], // reserved blind: only the owner knows the face
+    pub tok: [[i8; 6]; 4],
+    pub bon: [[i8; 5]; 4],
+    pub pts: [i8; 4],
+    pub ncards: [u8; 4],
+    pub res: [[u8; 3]; 4],
+    pub hidden: [[bool; 3]; 4], // reserved blind: only the owner knows the face
     pub board: [u8; 12],        // slots 0-3 level 1, 4-7 level 2, 8-11 level 3
-    pub nobles: [u8; 3],
+    pub nobles: [u8; 5],
 }
 
 #[derive(Clone, Copy, PartialEq, Debug)]
@@ -94,6 +95,9 @@ pub struct Effect {
     pub noble: Option<u8>,
     pub paid: [i8; 6],
 }
+
+/// Tokens per colour at the start. There are always 5 gold.
+pub fn pile(players: usize) -> i8 { match players { 2 => 4, 3 => 5, _ => 7 } }
 
 pub fn total(t: &[i8; 6]) -> i8 { t.iter().sum() }
 
@@ -186,7 +190,7 @@ impl State {
         }
         // Nobles visit at the end of any turn, one at most. (Two earned at once: the second comes
         // next turn, whatever the player does then.) All are worth 3, so the first that fits is taken.
-        for k in 0..3 {
+        for k in 0..self.nobles.len() {
             let n = self.nobles[k];
             if n != NONE && (0..5).all(|i| self.bon[p][i] >= d.nobles[n as usize].req[i]) {
                 self.nobles[k] = NONE;
@@ -205,16 +209,18 @@ pub struct Table {
     pub decks: [Vec<u8>; 3],
 }
 impl Table {
-    pub fn deal(d: &Data, rng: &mut Rng) -> Table {
+    pub fn deal(d: &Data, n: usize, rng: &mut Rng) -> Table {
         let mut decks: [Vec<u8>; 3] = Default::default();
         for (i, c) in d.cards.iter().enumerate() { decks[c.level - 1].push(i as u8); }
         for k in decks.iter_mut() { shuffle(k, rng); }
         let mut nb: Vec<u8> = (0..10).collect();
         shuffle(&mut nb, rng);
+        let g = pile(n);
         let mut st = State {
-            sup: [4, 4, 4, 4, 4, 5], tok: [[0; 6]; 2], bon: [[0; 5]; 2], pts: [0; 2], ncards: [0; 2],
-            res: [[NONE; 3]; 2], hidden: [[false; 3]; 2], board: [NONE; 12], nobles: [nb[0], nb[1], nb[2]],
+            n, sup: [g, g, g, g, g, 5], tok: [[0; 6]; 4], bon: [[0; 5]; 4], pts: [0; 4], ncards: [0; 4],
+            res: [[NONE; 3]; 4], hidden: [[false; 3]; 4], board: [NONE; 12], nobles: [NONE; 5],
         };
+        st.nobles[..n + 1].copy_from_slice(&nb[..n + 1]);
         for s in 0..12 { st.board[s] = decks[s / 4].pop().unwrap(); }
         Table { st, decks }
     }

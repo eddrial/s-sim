@@ -38,6 +38,8 @@ def heatmap(names, win, path):
         s.append(f'<text x="{left-8}" y="{y+c/2+5}" text-anchor="end">{a}</text>')
         s.append(f'<text transform="translate({x+c/2+4},{top-8}) rotate(-50)">{a}</text>')
         for j, b in enumerate(names):
+            if b not in win[a]:  # four-player tables have no self-play
+                continue
             v = win[a][b]
             t = min(abs(v - .5) * 2, 1)  # blue wins, orange loses, white is even
             end = (33, 102, 172) if v > .5 else (217, 95, 14)
