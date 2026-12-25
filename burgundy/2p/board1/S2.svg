@@ -6,51 +6,51 @@
 <text x="143.0" y="128.0" text-anchor="middle" fill="#111">50</text>
 <rect x="166" y="100" width="45" height="45" fill="rgb(250, 252, 253)"/>
 <text x="189.0" y="128.0" text-anchor="middle" fill="#111">51</text>
-<rect x="212" y="100" width="45" height="45" fill="rgb(241, 245, 250)"/>
+<rect x="212" y="100" width="45" height="45" fill="rgb(240, 245, 250)"/>
 <text x="235.0" y="128.0" text-anchor="middle" fill="#111">53</text>
-<rect x="258" y="100" width="45" height="45" fill="rgb(237, 242, 248)"/>
+<rect x="258" y="100" width="45" height="45" fill="rgb(236, 242, 248)"/>
 <text x="281.0" y="128.0" text-anchor="middle" fill="#111">54</text>
 <rect x="304" y="100" width="45" height="45" fill="rgb(235, 241, 247)"/>
 <text x="327.0" y="128.0" text-anchor="middle" fill="#111">55</text>
-<rect x="350" y="100" width="45" height="45" fill="rgb(223, 233, 243)"/>
+<rect x="350" y="100" width="45" height="45" fill="rgb(224, 233, 243)"/>
 <text x="373.0" y="128.0" text-anchor="middle" fill="#111">57</text>
-<rect x="396" y="100" width="45" height="45" fill="rgb(217, 229, 241)"/>
+<rect x="396" y="100" width="45" height="45" fill="rgb(216, 228, 240)"/>
 <text x="419.0" y="128.0" text-anchor="middle" fill="#111">59</text>
-<rect x="442" y="100" width="45" height="45" fill="rgb(211, 225, 239)"/>
+<rect x="442" y="100" width="45" height="45" fill="rgb(212, 225, 239)"/>
 <text x="465.0" y="128.0" text-anchor="middle" fill="#111">60</text>
-<rect x="488" y="100" width="45" height="45" fill="rgb(200, 217, 234)"/>
+<rect x="488" y="100" width="45" height="45" fill="rgb(201, 218, 235)"/>
 <text x="511.0" y="128.0" text-anchor="middle" fill="#111">62</text>
-<rect x="534" y="100" width="45" height="45" fill="rgb(165, 193, 221)"/>
+<rect x="534" y="100" width="45" height="45" fill="rgb(164, 193, 221)"/>
 <text x="557.0" y="128.0" text-anchor="middle" fill="#111">70</text>
-<rect x="580" y="100" width="45" height="45" fill="rgb(148, 181, 215)"/>
+<rect x="580" y="100" width="45" height="45" fill="rgb(147, 181, 215)"/>
 <text x="603.0" y="128.0" text-anchor="middle" fill="#111">74</text>
-<rect x="626" y="100" width="45" height="45" fill="rgb(75, 131, 188)"/>
+<rect x="626" y="100" width="45" height="45" fill="rgb(74, 130, 187)"/>
 <text x="649.0" y="128.0" text-anchor="middle" fill="#fff">91</text>
 <rect x="672" y="100" width="45" height="45" fill="rgb(33, 102, 172)"/>
 <text x="695.0" y="128.0" text-anchor="middle" fill="#fff">100</text>
 <text x="112" y="174.0" text-anchor="end">Landowner</text>
 <text transform="translate(193.0,92) rotate(-50)">Landowner</text>
-<rect x="120" y="146" width="45" height="45" fill="rgb(254, 251, 250)"/>
+<rect x="120" y="146" width="45" height="45" fill="rgb(254, 252, 250)"/>
 <text x="143.0" y="174.0" text-anchor="middle" fill="#111">49</text>
 <rect x="166" y="146" width="45" height="45" fill="rgb(255, 255, 255)"/>
 <text x="189.0" y="174.0" text-anchor="middle" fill="#111">50</text>
-<rect x="212" y="146" width="45" height="45" fill="rgb(245, 248, 251)"/>
+<rect x="212" y="146" width="45" height="45" fill="rgb(246, 249, 252)"/>
 <text x="235.0" y="174.0" text-anchor="middle" fill="#111">52</text>
-<rect x="258" y="146" width="45" height="45" fill="rgb(250, 252, 253)"/>
+<rect x="258" y="146" width="45" height="45" fill="rgb(249, 251, 253)"/>
 <text x="281.0" y="174.0" text-anchor="middle" fill="#111">51</text>
-<rect x="304" y="146" width="45" height="45" fill="rgb(242, 246, 250)"/>
+<rect x="304" y="146" width="45" height="45" fill="rgb(241, 246, 250)"/>
 <text x="327.0" y="174.0" text-anchor="middle" fill="#111">53</text>
-<rect x="350" y="146" width="45" height="45" fill="rgb(237, 243, 248)"/>
+<rect x="350" y="146" width="45" height="45" fill="rgb(238, 244, 249)"/>
 <text x="373.0" y="174.0" text-anchor="middle" fill="#111">54</text>
 <rect x="396" y="146" width="45" height="45" fill="rgb(223, 233, 243)"/>
 <text x="419.0" y="174.0" text-anchor="middle" fill="#111">57</text>
 <rect x="442" y="146" width="45" height="45" fill="rgb(222, 232, 243)"/>
 <text x="465.0" y="174.0" text-anchor="middle" fill="#111">57</text>
-<rect x="488" y="146" width="45" height="45" fill="rgb(209, 224, 238)"/>
+<rect x="488" y="146" width="45" height="45" fill="rgb(210, 224, 238)"/>
 <text x="511.0" y="174.0" text-anchor="middle" fill="#111">60</text>
 <rect x="534" y="146" width="45" height="45" fill="rgb(168, 195, 222)"/>
 <text x="557.0" y="174.0" text-anchor="middle" fill="#111">70</text>
-<rect x="580" y="146" width="45" height="45" fill="rgb(148, 181, 215)"/>
+<rect x="580" y="146" width="45" height="45" fill="rgb(148, 182, 215)"/>
 <text x="603.0" y="174.0" text-anchor="middle" fill="#111">74</text>
 <rect x="626" y="146" width="45" height="45" fill="rgb(73, 130, 187)"/>
 <text x="649.0" y="174.0" text-anchor="middle" fill="#fff">91</text>
@@ -58,23 +58,23 @@
 <text x="695.0" y="174.0" text-anchor="middle" fill="#fff">100</text>
 <text x="112" y="220.0" text-anchor="end">Collector</text>
 <text transform="translate(239.0,92) rotate(-50)">Collector</text>
-<rect x="120" y="192" width="45" height="45" fill="rgb(253, 245, 239)"/>
+<rect x="120" y="192" width="45" height="45" fill="rgb(253, 244, 239)"/>
 <text x="143.0" y="220.0" text-anchor="middle" fill="#111">47</text>
-<rect x="166" y="192" width="45" height="45" fill="rgb(253, 248, 244)"/>
+<rect x="166" y="192" width="45" height="45" fill="rgb(253, 249, 245)"/>
 <text x="189.0" y="220.0" text-anchor="middle" fill="#111">48</text>
 <rect x="212" y="192" width="45" height="45" fill="rgb(255, 255, 255)"/>
 <text x="235.0" y="220.0" text-anchor="middle" fill="#111">50</text>
 <rect x="258" y="192" width="45" height="45" fill="rgb(254, 254, 255)"/>
 <text x="281.0" y="220.0" text-anchor="middle" fill="#111">50</text>
-<rect x="304" y="192" width="45" height="45" fill="rgb(246, 249, 251)"/>
+<rect x="304" y="192" width="45" height="45" fill="rgb(246, 249, 252)"/>
 <text x="327.0" y="220.0" text-anchor="middle" fill="#111">52</text>
-<rect x="350" y="192" width="45" height="45" fill="rgb(245, 248, 251)"/>
+<rect x="350" y="192" width="45" height="45" fill="rgb(244, 247, 251)"/>
 <text x="373.0" y="220.0" text-anchor="middle" fill="#111">52</text>
 <rect x="396" y="192" width="45" height="45" fill="rgb(236, 242, 248)"/>
 <text x="419.0" y="220.0" text-anchor="middle" fill="#111">54</text>
-<rect x="442" y="192" width="45" height="45" fill="rgb(228, 236, 245)"/>
+<rect x="442" y="192" width="45" height="45" fill="rgb(229, 237, 245)"/>
 <text x="465.0" y="220.0" text-anchor="middle" fill="#111">56</text>
-<rect x="488" y="192" width="45" height="45" fill="rgb(218, 229, 241)"/>
+<rect x="488" y="192" width="45" height="45" fill="rgb(217, 229, 241)"/>
 <text x="511.0" y="220.0" text-anchor="middle" fill="#111">58</text>
 <rect x="534" y="192" width="45" height="45" fill="rgb(179, 202, 226)"/>
 <text x="557.0" y="220.0" text-anchor="middle" fill="#111">67</text>
@@ -88,13 +88,13 @@
 <text transform="translate(285.0,92) rotate(-50)">Adapter</text>
 <rect x="120" y="238" width="45" height="45" fill="rgb(252, 242, 235)"/>
 <text x="143.0" y="266.0" text-anchor="middle" fill="#111">46</text>
-<rect x="166" y="238" width="45" height="45" fill="rgb(254, 252, 250)"/>
+<rect x="166" y="238" width="45" height="45" fill="rgb(254, 251, 248)"/>
 <text x="189.0" y="266.0" text-anchor="middle" fill="#111">49</text>
 <rect x="212" y="238" width="45" height="45" fill="rgb(255, 254, 254)"/>
 <text x="235.0" y="266.0" text-anchor="middle" fill="#111">50</text>
 <rect x="258" y="238" width="45" height="45" fill="rgb(255, 255, 255)"/>
 <text x="281.0" y="266.0" text-anchor="middle" fill="#111">50</text>
-<rect x="304" y="238" width="45" height="45" fill="rgb(250, 252, 253)"/>
+<rect x="304" y="238" width="45" height="45" fill="rgb(251, 252, 253)"/>
 <text x="327.0" y="266.0" text-anchor="middle" fill="#111">51</text>
 <rect x="350" y="238" width="45" height="45" fill="rgb(246, 249, 252)"/>
 <text x="373.0" y="266.0" text-anchor="middle" fill="#111">52</text>
@@ -102,9 +102,9 @@
 <text x="419.0" y="266.0" text-anchor="middle" fill="#111">56</text>
 <rect x="442" y="238" width="45" height="45" fill="rgb(228, 236, 245)"/>
 <text x="465.0" y="266.0" text-anchor="middle" fill="#111">56</text>
-<rect x="488" y="238" width="45" height="45" fill="rgb(219, 230, 242)"/>
+<rect x="488" y="238" width="45" height="45" fill="rgb(218, 230, 241)"/>
 <text x="511.0" y="266.0" text-anchor="middle" fill="#111">58</text>
-<rect x="534" y="238" width="45" height="45" fill="rgb(179, 203, 227)"/>
+<rect x="534" y="238" width="45" height="45" fill="rgb(180, 203, 227)"/>
 <text x="557.0" y="266.0" text-anchor="middle" fill="#111">67</text>
 <rect x="580" y="238" width="45" height="45" fill="rgb(160, 189, 219)"/>
 <text x="603.0" y="266.0" text-anchor="middle" fill="#111">71</text>
@@ -114,9 +114,9 @@
 <text x="695.0" y="266.0" text-anchor="middle" fill="#fff">100</text>
 <text x="112" y="312.0" text-anchor="end">Miner</text>
 <text transform="translate(331.0,92) rotate(-50)">Miner</text>
-<rect x="120" y="284" width="45" height="45" fill="rgb(252, 241, 233)"/>
+<rect x="120" y="284" width="45" height="45" fill="rgb(252, 240, 233)"/>
 <text x="143.0" y="312.0" text-anchor="middle" fill="#111">45</text>
-<rect x="166" y="284" width="45" height="45" fill="rgb(253, 245, 241)"/>
+<rect x="166" y="284" width="45" height="45" fill="rgb(253, 245, 240)"/>
 <text x="189.0" y="312.0" text-anchor="middle" fill="#111">47</text>
 <rect x="212" y="284" width="45" height="45" fill="rgb(253, 248, 245)"/>
 <text x="235.0" y="312.0" text-anchor="middle" fill="#111">48</text>
@@ -126,17 +126,17 @@
 <text x="327.0" y="312.0" text-anchor="middle" fill="#111">50</text>
 <rect x="350" y="284" width="45" height="45" fill="rgb(250, 252, 253)"/>
 <text x="373.0" y="312.0" text-anchor="middle" fill="#111">51</text>
-<rect x="396" y="284" width="45" height="45" fill="rgb(243, 246, 250)"/>
+<rect x="396" y="284" width="45" height="45" fill="rgb(242, 246, 250)"/>
 <text x="419.0" y="312.0" text-anchor="middle" fill="#111">53</text>
-<rect x="442" y="284" width="45" height="45" fill="rgb(235, 241, 248)"/>
+<rect x="442" y="284" width="45" height="45" fill="rgb(236, 242, 248)"/>
 <text x="465.0" y="312.0" text-anchor="middle" fill="#111">54</text>
-<rect x="488" y="284" width="45" height="45" fill="rgb(229, 237, 245)"/>
+<rect x="488" y="284" width="45" height="45" fill="rgb(230, 238, 246)"/>
 <text x="511.0" y="312.0" text-anchor="middle" fill="#111">56</text>
-<rect x="534" y="284" width="45" height="45" fill="rgb(181, 204, 227)"/>
+<rect x="534" y="284" width="45" height="45" fill="rgb(180, 204, 227)"/>
 <text x="557.0" y="312.0" text-anchor="middle" fill="#111">67</text>
 <rect x="580" y="284" width="45" height="45" fill="rgb(166, 194, 222)"/>
 <text x="603.0" y="312.0" text-anchor="middle" fill="#111">70</text>
-<rect x="626" y="284" width="45" height="45" fill="rgb(80, 135, 190)"/>
+<rect x="626" y="284" width="45" height="45" fill="rgb(80, 134, 190)"/>
 <text x="649.0" y="312.0" text-anchor="middle" fill="#fff">89</text>
 <rect x="672" y="284" width="45" height="45" fill="rgb(33, 102, 172)"/>
 <text x="695.0" y="312.0" text-anchor="middle" fill="#fff">100</text>
@@ -144,11 +144,11 @@
 <text transform="translate(377.0,92) rotate(-50)">Castellan</text>
 <rect x="120" y="330" width="45" height="45" fill="rgb(250, 232, 221)"/>
 <text x="143.0" y="358.0" text-anchor="middle" fill="#111">43</text>
-<rect x="166" y="330" width="45" height="45" fill="rgb(252, 242, 236)"/>
+<rect x="166" y="330" width="45" height="45" fill="rgb(252, 243, 237)"/>
 <text x="189.0" y="358.0" text-anchor="middle" fill="#111">46</text>
-<rect x="212" y="330" width="45" height="45" fill="rgb(253, 248, 244)"/>
+<rect x="212" y="330" width="45" height="45" fill="rgb(253, 247, 243)"/>
 <text x="235.0" y="358.0" text-anchor="middle" fill="#111">48</text>
-<rect x="258" y="330" width="45" height="45" fill="rgb(253, 248, 245)"/>
+<rect x="258" y="330" width="45" height="45" fill="rgb(253, 249, 245)"/>
 <text x="281.0" y="358.0" text-anchor="middle" fill="#111">48</text>
 <rect x="304" y="330" width="45" height="45" fill="rgb(254, 252, 250)"/>
 <text x="327.0" y="358.0" text-anchor="middle" fill="#111">49</text>
@@ -156,7 +156,7 @@
 <text x="373.0" y="358.0" text-anchor="middle" fill="#111">50</text>
 <rect x="396" y="330" width="45" height="45" fill="rgb(238, 243, 249)"/>
 <text x="419.0" y="358.0" text-anchor="middle" fill="#111">54</text>
-<rect x="442" y="330" width="45" height="45" fill="rgb(237, 243, 248)"/>
+<rect x="442" y="330" width="45" height="45" fill="rgb(238, 243, 249)"/>
 <text x="465.0" y="358.0" text-anchor="middle" fill="#111">54</text>
 <rect x="488" y="330" width="45" height="45" fill="rgb(229, 237, 245)"/>
 <text x="511.0" y="358.0" text-anchor="middle" fill="#111">56</text>
@@ -164,7 +164,7 @@
 <text x="557.0" y="358.0" text-anchor="middle" fill="#111">65</text>
 <rect x="580" y="330" width="45" height="45" fill="rgb(165, 193, 221)"/>
 <text x="603.0" y="358.0" text-anchor="middle" fill="#111">70</text>
-<rect x="626" y="330" width="45" height="45" fill="rgb(85, 138, 191)"/>
+<rect x="626" y="330" width="45" height="45" fill="rgb(84, 137, 191)"/>
 <text x="649.0" y="358.0" text-anchor="middle" fill="#fff">88</text>
 <rect x="672" y="330" width="45" height="45" fill="rgb(33, 102, 172)"/>
 <text x="695.0" y="358.0" text-anchor="middle" fill="#fff">100</text>
@@ -174,69 +174,69 @@
 <text x="143.0" y="404.0" text-anchor="middle" fill="#111">41</text>
 <rect x="166" y="376" width="45" height="45" fill="rgb(249, 232, 220)"/>
 <text x="189.0" y="404.0" text-anchor="middle" fill="#111">43</text>
-<rect x="212" y="376" width="45" height="45" fill="rgb(252, 241, 234)"/>
+<rect x="212" y="376" width="45" height="45" fill="rgb(252, 242, 235)"/>
 <text x="235.0" y="404.0" text-anchor="middle" fill="#111">46</text>
 <rect x="258" y="376" width="45" height="45" fill="rgb(251, 236, 227)"/>
 <text x="281.0" y="404.0" text-anchor="middle" fill="#111">44</text>
 <rect x="304" y="376" width="45" height="45" fill="rgb(253, 246, 241)"/>
 <text x="327.0" y="404.0" text-anchor="middle" fill="#111">47</text>
-<rect x="350" y="376" width="45" height="45" fill="rgb(252, 243, 236)"/>
+<rect x="350" y="376" width="45" height="45" fill="rgb(252, 243, 237)"/>
 <text x="373.0" y="404.0" text-anchor="middle" fill="#111">46</text>
 <rect x="396" y="376" width="45" height="45" fill="rgb(255, 255, 255)"/>
 <text x="419.0" y="404.0" text-anchor="middle" fill="#111">50</text>
 <rect x="442" y="376" width="45" height="45" fill="rgb(248, 250, 252)"/>
 <text x="465.0" y="404.0" text-anchor="middle" fill="#111">52</text>
-<rect x="488" y="376" width="45" height="45" fill="rgb(244, 247, 251)"/>
+<rect x="488" y="376" width="45" height="45" fill="rgb(244, 248, 251)"/>
 <text x="511.0" y="404.0" text-anchor="middle" fill="#111">52</text>
 <rect x="534" y="376" width="45" height="45" fill="rgb(196, 214, 233)"/>
 <text x="557.0" y="404.0" text-anchor="middle" fill="#111">63</text>
-<rect x="580" y="376" width="45" height="45" fill="rgb(184, 206, 229)"/>
+<rect x="580" y="376" width="45" height="45" fill="rgb(184, 206, 228)"/>
 <text x="603.0" y="404.0" text-anchor="middle" fill="#111">66</text>
-<rect x="626" y="376" width="45" height="45" fill="rgb(88, 140, 193)"/>
-<text x="649.0" y="404.0" text-anchor="middle" fill="#fff">88</text>
+<rect x="626" y="376" width="45" height="45" fill="rgb(89, 140, 193)"/>
+<text x="649.0" y="404.0" text-anchor="middle" fill="#fff">87</text>
 <rect x="672" y="376" width="45" height="45" fill="rgb(33, 102, 172)"/>
 <text x="695.0" y="404.0" text-anchor="middle" fill="#fff">100</text>
 <text x="112" y="450.0" text-anchor="end">Sprinter</text>
 <text transform="translate(469.0,92) rotate(-50)">Sprinter</text>
-<rect x="120" y="422" width="45" height="45" fill="rgb(247, 223, 207)"/>
+<rect x="120" y="422" width="45" height="45" fill="rgb(248, 224, 208)"/>
 <text x="143.0" y="450.0" text-anchor="middle" fill="#111">40</text>
 <rect x="166" y="422" width="45" height="45" fill="rgb(249, 231, 220)"/>
 <text x="189.0" y="450.0" text-anchor="middle" fill="#111">43</text>
-<rect x="212" y="422" width="45" height="45" fill="rgb(250, 235, 225)"/>
+<rect x="212" y="422" width="45" height="45" fill="rgb(251, 236, 226)"/>
 <text x="235.0" y="450.0" text-anchor="middle" fill="#111">44</text>
-<rect x="258" y="422" width="45" height="45" fill="rgb(250, 235, 225)"/>
+<rect x="258" y="422" width="45" height="45" fill="rgb(250, 236, 226)"/>
 <text x="281.0" y="450.0" text-anchor="middle" fill="#111">44</text>
 <rect x="304" y="422" width="45" height="45" fill="rgb(252, 241, 234)"/>
 <text x="327.0" y="450.0" text-anchor="middle" fill="#111">46</text>
-<rect x="350" y="422" width="45" height="45" fill="rgb(252, 242, 236)"/>
+<rect x="350" y="422" width="45" height="45" fill="rgb(252, 243, 237)"/>
 <text x="373.0" y="450.0" text-anchor="middle" fill="#111">46</text>
 <rect x="396" y="422" width="45" height="45" fill="rgb(254, 250, 248)"/>
 <text x="419.0" y="450.0" text-anchor="middle" fill="#111">48</text>
 <rect x="442" y="422" width="45" height="45" fill="rgb(255, 255, 255)"/>
 <text x="465.0" y="450.0" text-anchor="middle" fill="#111">50</text>
-<rect x="488" y="422" width="45" height="45" fill="rgb(249, 251, 253)"/>
+<rect x="488" y="422" width="45" height="45" fill="rgb(250, 251, 253)"/>
 <text x="511.0" y="450.0" text-anchor="middle" fill="#111">51</text>
-<rect x="534" y="422" width="45" height="45" fill="rgb(208, 222, 237)"/>
+<rect x="534" y="422" width="45" height="45" fill="rgb(208, 223, 238)"/>
 <text x="557.0" y="450.0" text-anchor="middle" fill="#111">61</text>
 <rect x="580" y="422" width="45" height="45" fill="rgb(186, 207, 229)"/>
 <text x="603.0" y="450.0" text-anchor="middle" fill="#111">66</text>
-<rect x="626" y="422" width="45" height="45" fill="rgb(96, 145, 195)"/>
+<rect x="626" y="422" width="45" height="45" fill="rgb(95, 145, 195)"/>
 <text x="649.0" y="450.0" text-anchor="middle" fill="#fff">86</text>
 <rect x="672" y="422" width="45" height="45" fill="rgb(33, 102, 172)"/>
 <text x="695.0" y="450.0" text-anchor="middle" fill="#fff">100</text>
 <text x="112" y="496.0" text-anchor="end">Scholar</text>
 <text transform="translate(515.0,92) rotate(-50)">Scholar</text>
-<rect x="120" y="468" width="45" height="45" fill="rgb(246, 215, 195)"/>
+<rect x="120" y="468" width="45" height="45" fill="rgb(246, 216, 196)"/>
 <text x="143.0" y="496.0" text-anchor="middle" fill="#111">38</text>
-<rect x="166" y="468" width="45" height="45" fill="rgb(247, 222, 206)"/>
+<rect x="166" y="468" width="45" height="45" fill="rgb(247, 223, 207)"/>
 <text x="189.0" y="496.0" text-anchor="middle" fill="#111">40</text>
-<rect x="212" y="468" width="45" height="45" fill="rgb(249, 228, 215)"/>
+<rect x="212" y="468" width="45" height="45" fill="rgb(249, 228, 214)"/>
 <text x="235.0" y="496.0" text-anchor="middle" fill="#111">42</text>
-<rect x="258" y="468" width="45" height="45" fill="rgb(249, 229, 216)"/>
+<rect x="258" y="468" width="45" height="45" fill="rgb(249, 228, 215)"/>
 <text x="281.0" y="496.0" text-anchor="middle" fill="#111">42</text>
-<rect x="304" y="468" width="45" height="45" fill="rgb(251, 236, 227)"/>
+<rect x="304" y="468" width="45" height="45" fill="rgb(251, 237, 228)"/>
 <text x="327.0" y="496.0" text-anchor="middle" fill="#111">44</text>
-<rect x="350" y="468" width="45" height="45" fill="rgb(251, 236, 227)"/>
+<rect x="350" y="468" width="45" height="45" fill="rgb(251, 237, 227)"/>
 <text x="373.0" y="496.0" text-anchor="middle" fill="#111">44</text>
 <rect x="396" y="468" width="45" height="45" fill="rgb(253, 247, 243)"/>
 <text x="419.0" y="496.0" text-anchor="middle" fill="#111">48</text>
@@ -244,7 +244,7 @@
 <text x="465.0" y="496.0" text-anchor="middle" fill="#111">49</text>
 <rect x="488" y="468" width="45" height="45" fill="rgb(255, 255, 255)"/>
 <text x="511.0" y="496.0" text-anchor="middle" fill="#111">50</text>
-<rect x="534" y="468" width="45" height="45" fill="rgb(207, 222, 237)"/>
+<rect x="534" y="468" width="45" height="45" fill="rgb(206, 221, 237)"/>
 <text x="557.0" y="496.0" text-anchor="middle" fill="#111">61</text>
 <rect x="580" y="468" width="45" height="45" fill="rgb(194, 213, 232)"/>
 <text x="603.0" y="496.0" text-anchor="middle" fill="#111">64</text>
@@ -260,9 +260,9 @@
 <text x="189.0" y="542.0" text-anchor="middle" fill="#111">30</text>
 <rect x="212" y="514" width="45" height="45" fill="rgb(242, 200, 172)"/>
 <text x="235.0" y="542.0" text-anchor="middle" fill="#111">33</text>
-<rect x="258" y="514" width="45" height="45" fill="rgb(242, 200, 173)"/>
+<rect x="258" y="514" width="45" height="45" fill="rgb(242, 201, 173)"/>
 <text x="281.0" y="542.0" text-anchor="middle" fill="#111">33</text>
-<rect x="304" y="514" width="45" height="45" fill="rgb(242, 202, 175)"/>
+<rect x="304" y="514" width="45" height="45" fill="rgb(242, 201, 174)"/>
 <text x="327.0" y="542.0" text-anchor="middle" fill="#111">33</text>
 <rect x="350" y="514" width="45" height="45" fill="rgb(243, 206, 180)"/>
 <text x="373.0" y="542.0" text-anchor="middle" fill="#111">35</text>
@@ -282,15 +282,15 @@
 <text x="695.0" y="542.0" text-anchor="middle" fill="#fff">100</text>
 <text x="112" y="588.0" text-anchor="end">Shepherd</text>
 <text transform="translate(607.0,92) rotate(-50)">Shepherd</text>
-<rect x="120" y="560" width="45" height="45" fill="rgb(237, 178, 139)"/>
+<rect x="120" y="560" width="45" height="45" fill="rgb(237, 177, 138)"/>
 <text x="143.0" y="588.0" text-anchor="middle" fill="#111">26</text>
 <rect x="166" y="560" width="45" height="45" fill="rgb(237, 178, 139)"/>
 <text x="189.0" y="588.0" text-anchor="middle" fill="#111">26</text>
-<rect x="212" y="560" width="45" height="45" fill="rgb(238, 185, 149)"/>
+<rect x="212" y="560" width="45" height="45" fill="rgb(238, 185, 150)"/>
 <text x="235.0" y="588.0" text-anchor="middle" fill="#111">28</text>
 <rect x="258" y="560" width="45" height="45" fill="rgb(239, 186, 152)"/>
 <text x="281.0" y="588.0" text-anchor="middle" fill="#111">29</text>
-<rect x="304" y="560" width="45" height="45" fill="rgb(240, 191, 158)"/>
+<rect x="304" y="560" width="45" height="45" fill="rgb(240, 191, 159)"/>
 <text x="327.0" y="588.0" text-anchor="middle" fill="#111">30</text>
 <rect x="350" y="560" width="45" height="45" fill="rgb(240, 190, 157)"/>
 <text x="373.0" y="588.0" text-anchor="middle" fill="#111">30</text>
@@ -310,9 +310,9 @@
 <text x="695.0" y="588.0" text-anchor="middle" fill="#fff">100</text>
 <text x="112" y="634.0" text-anchor="end">Opportunist</text>
 <text transform="translate(653.0,92) rotate(-50)">Opportunist</text>
-<rect x="120" y="606" width="45" height="45" fill="rgb(224, 125, 60)"/>
+<rect x="120" y="606" width="45" height="45" fill="rgb(224, 125, 59)"/>
 <text x="143.0" y="634.0" text-anchor="middle" fill="#fff">9</text>
-<rect x="166" y="606" width="45" height="45" fill="rgb(224, 124, 57)"/>
+<rect x="166" y="606" width="45" height="45" fill="rgb(224, 124, 58)"/>
 <text x="189.0" y="634.0" text-anchor="middle" fill="#fff">9</text>
 <rect x="212" y="606" width="45" height="45" fill="rgb(225, 128, 64)"/>
 <text x="235.0" y="634.0" text-anchor="middle" fill="#fff">10</text>
@@ -320,17 +320,17 @@
 <text x="281.0" y="634.0" text-anchor="middle" fill="#fff">11</text>
 <rect x="304" y="606" width="45" height="45" fill="rgb(225, 129, 65)"/>
 <text x="327.0" y="634.0" text-anchor="middle" fill="#fff">11</text>
-<rect x="350" y="606" width="45" height="45" fill="rgb(226, 132, 70)"/>
+<rect x="350" y="606" width="45" height="45" fill="rgb(226, 132, 69)"/>
 <text x="373.0" y="634.0" text-anchor="middle" fill="#fff">12</text>
-<rect x="396" y="606" width="45" height="45" fill="rgb(226, 135, 74)"/>
-<text x="419.0" y="634.0" text-anchor="middle" fill="#fff">12</text>
+<rect x="396" y="606" width="45" height="45" fill="rgb(227, 135, 74)"/>
+<text x="419.0" y="634.0" text-anchor="middle" fill="#fff">13</text>
 <rect x="442" y="606" width="45" height="45" fill="rgb(228, 140, 82)"/>
 <text x="465.0" y="634.0" text-anchor="middle" fill="#fff">14</text>
-<rect x="488" y="606" width="45" height="45" fill="rgb(229, 143, 87)"/>
+<rect x="488" y="606" width="45" height="45" fill="rgb(228, 143, 87)"/>
 <text x="511.0" y="634.0" text-anchor="middle" fill="#fff">15</text>
-<rect x="534" y="606" width="45" height="45" fill="rgb(234, 165, 120)"/>
+<rect x="534" y="606" width="45" height="45" fill="rgb(234, 165, 119)"/>
 <text x="557.0" y="634.0" text-anchor="middle" fill="#111">22</text>
-<rect x="580" y="606" width="45" height="45" fill="rgb(232, 158, 110)"/>
+<rect x="580" y="606" width="45" height="45" fill="rgb(232, 158, 109)"/>
 <text x="603.0" y="634.0" text-anchor="middle" fill="#fff">20</text>
 <rect x="626" y="606" width="45" height="45" fill="rgb(255, 255, 255)"/>
 <text x="649.0" y="634.0" text-anchor="middle" fill="#111">50</text>
