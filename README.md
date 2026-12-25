@@ -4,11 +4,11 @@ Updated every 5 minutes during a run.
 
 ## Burgundy, 2 players, duchy 1
 
-[S1](burgundy/2p/board1/S1.md)
+[S1](burgundy/2p/board1/S1.md) · [S2](burgundy/2p/board1/S2.md) · [R1](burgundy/2p/board1/R1.md)
 
 ## Burgundy, 2 players, duchy 8
 
-[S1](burgundy/2p/board8/S1.md)
+[S1](burgundy/2p/board8/S1.md) · [S2](burgundy/2p/board8/S2.md) · [R1](burgundy/2p/board8/R1.md)
 
 ## Splendor, 2 players
 
