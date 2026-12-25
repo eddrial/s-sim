@@ -7,12 +7,12 @@ pub const RANDOM: usize = 0;
 pub const OPPORTUNIST: usize = 1;
 const ENGINE: usize = 2;
 const CHAIN: usize = 7;
-const ADAPTER: usize = 9;
+pub const ADAPTER: usize = 9;
 const GAMBLER: usize = 11;
 const MAGPIE: usize = 12;
 const WIN: f64 = 100.0;
 
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, Debug)]
 pub struct Weights {
     points: f64, discount: f64, noble: f64, reserve: f64, block: f64,
     own_colour: f64, mult: [f64; 3], starve: f64,
@@ -42,6 +42,17 @@ impl Config {
         Config { rows, decay: get("decay"), engine_switch: get("engine_switch") as u8,
             adapter_gap: get("adapter_gap") as i8, beam: get("beam") as usize,
             breadth: get("breadth"), max_rounds: get("max_rounds") as u32 }
+    }
+    /// Settings that affect every strategy, for fingerprints.
+    pub fn shared(&self) -> String { format!("{:?} {:?} {:?} {:?}", self.decay, self.beam, self.breadth, self.max_rounds) }
+    /// Everything one strategy depends on, for fingerprints.
+    pub fn used_by(&self, s: usize) -> String {
+        match s {
+            RANDOM => "Random".into(),
+            ENGINE => format!("Engine {} {:?} {:?}", self.engine_switch, self.row("Engine (early)"), self.row("Engine (late)")),
+            ADAPTER => format!("Adapter {} {:?} {:?} {:?}", self.adapter_gap, self.row("Rush"), self.row("Blocker"), self.row("Adapter (level)")),
+            _ => format!("{} {:?}", NAMES[s], self.row(NAMES[s])),
+        }
     }
     fn row(&self, n: &str) -> Weights {
         self.rows.iter().find(|r| r.0 == n).unwrap_or_else(|| panic!("missing weights for {n}")).1

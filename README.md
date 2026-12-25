@@ -1,65 +1,40 @@
 # s-sim
 
-Plays Splendor against itself, with 2 or 4 players, to see which strategies win. Thirteen strategies, five ways of looking ahead.
+Plays board games against themselves to see which strategies win. Each game gets its own rules and strategies; running and publishing are shared.
+
+| Game | Players | Strategies |
+|---|---|---|
+| [Splendor](games/splendor) | 2, 4 | 13 |
+| [The Castles of Burgundy](games/burgundy) | 2, on duchies 1 and 8 | 13 |
+
+**Results are on the [`results` branch](../../tree/results).**
 
 ## Run it
 
-**Actions → Simulate → Run workflow.** Tables appear on the [`results` branch](../../tree/results) and update every 5 minutes.
+**Actions → Simulate → Run workflow**, then pick a game and how many games per pairing. Tables update every 5 minutes.
 
-Locally: `cargo run --release -- run --set=S1 --games=1000 --out=S1.csv`, then `python3 tools/tables.py S1.csv S1`.
-One game in words: `cargo run --release -- log --a=Engine --b=Rush --set=S2 --deck=1` ([example](examples/engine-v-rush-S2.md)).
+Only what is missing gets played. Every saved pairing carries a fingerprint of the rules version, the board, the look-ahead set, and the settings and weights it depends on.
 
-## Sets
-
-| Set | Looks ahead |
+| Change | Replayed |
 |---|---|
-| S1 | us |
-| S2 | us-us |
-| S3 | us-us-us |
-| R1 | us-them-us |
-| R2 | us-them-us-them-us |
+| Nothing | Nothing |
+| More games per pairing | Only the extra games |
+| One strategy's weights | Its own pairings. If Adapter borrows those weights, Adapter's too, and then every R set |
+| A new strategy | Its pairings (not Splendor with 4 players: see there) |
+| Shared settings | That game |
+| The rules or the planner | That game, once `VERSION` in `src/fingerprint.rs` is raised |
 
-In S sets the opponent stands still while a player plans. In R sets it makes its best single reply, assumed to play like Adapter. The best 5 moves are followed at each step. Cards that would refill the table are unknown while planning.
+A golden test plays fixed games and fails if they change without a new `VERSION`. It cannot notice a change that none of those games run into.
 
-## Four players
+## Layout
 
-Files starting `P4-`. The table has 7 tokens per colour, 5 gold and 5 nobles.
+    games/<game>/       rules, strategies, data, weights, tables; builds on its own
+    games/<game>/runs.json   which variants and sets exist
+    tools/              publishing, shared
+    results branch      <game>/<variant>/<set>.csv, .md and .svg
 
-- The 13 strategies are dealt onto 13 tables of four so that every pair meets exactly once. Line-ups are reshuffled for each batch, and each table is played four times on the same deck, moving everyone round one seat.
-- **Wins %** is the share of games won outright; 25% is average. The matrix shows how often the row finishes above the column when both are at the table. A draw counts as a win for nobody.
-- Blocker looks at whichever opponent wants a card most. Adapter compares itself with the best opponent.
-- In R sets all three opponents reply, in turn order, between a player's own turns.
+To add a game: make its folder with a program that accepts `run --set= --games= --out= --every=`, add `runs.json`, and add its name to the list in `.github/workflows/simulate.yml`.
 
-One game in words: [example](examples/four-player-S2.md).
+## What this can and cannot show
 
-## Reading the 2-player tables
-
-- Each cell is the share of games the row wins against the column. **A draw counts as a loss for both**, so a pair can add up to less than 100%.
-- Each deck is played twice with seats swapped, and every pairing and set uses the same decks.
-- The weights are hand-set, not tuned. A result says "this version of Engine beats this version of Rush", no more.
-
-## Weights (`config/weights.csv`)
-
-The unit is one prestige point. A card's value is the sum of these, then faded 15% per turn until it can be bought.
-
-| Column | Meaning |
-|---|---|
-| points | per prestige point |
-| discount | per discount, where 1 is an average colour given what visible cards still cost |
-| noble | progress towards nobles: 3 points shared over the cards still missing |
-| reserve | bonus for reserving a card: weight × its points / 5 |
-| block | how much stopping the opponent's next purchase is worth |
-| own_colour | bonus for the strategy's own colours (Colour chain, Magpie) |
-| mult_l1-l3 | multiplier per card level (Middle game) |
-| starve | per colour emptied from the supply while holding 2 or more of it (Dragon) |
-
-A position is worth its best card plus 10% of the others. Special rules: Random and Opportunist never look ahead; Engine switches weights after 8 cards; Adapter plays like Rush when 3+ points ahead and like Blocker when 3+ behind; Gambler reserves blind from level 3 while gold lasts, unless it can buy a card with points or win.
-
-## Rules used
-
-- Taking fewer than 3 tokens is only allowed when fewer than 3 colours are left.
-- At 15 points the round is finished. Most points wins, then fewest cards, then it is a draw.
-- 100 rounds, or both players passing, is a stalled game: a draw.
-- If a noble is earned while another visits, it comes at the end of the next turn.
-
-Card data was compared between two independent lists; nobles were checked against a physical copy.
+It tests the strategies someone thought of, with hand-set weights. A result says "this version of A beats this version of B", not that a game is solved.

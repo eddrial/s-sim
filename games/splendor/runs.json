@@ -1,0 +1,4 @@
+[
+  {"variant": "2p", "args": "--players=2", "tables": "tables.py", "sets": ["S1", "S2", "S3", "R1", "R2"]},
+  {"variant": "4p", "args": "--players=4", "tables": "tables4.py", "sets": ["S1", "S2", "S3", "R1", "R2"]}
+]

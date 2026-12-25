@@ -1,4 +1,5 @@
 mod four;
+mod fingerprint;
 mod game;
 mod strategy;
 use game::*;
@@ -152,7 +153,7 @@ impl Cell {
     }
 }
 const HEAD: &str = "a,b,games,a_wins,b_wins,first_player_wins,draws,stalls,rounds,\
-a_l1,a_l2,a_l3,a_reserves,a_blind,a_nobles,a_points,a_turns,b_l1,b_l2,b_l3,b_reserves,b_blind,b_nobles,b_points,b_turns";
+a_l1,a_l2,a_l3,a_reserves,a_blind,a_nobles,a_points,a_turns,b_l1,b_l2,b_l3,b_reserves,b_blind,b_nobles,b_points,b_turns,key";
 
 fn plan_of(set: &str) -> Plan {
     match set {
@@ -165,55 +166,101 @@ fn plan_of(set: &str) -> Plan {
     }
 }
 
-/// Every pairing, in rotation, 20 games at a time: 10 decks, each played from both seats.
-fn run(d: &Data, cfg: &Config, set: &str, games: u64, out: &str, every: u64, check: bool) {
-    let plan = plan_of(set);
-    let pairs: Vec<(usize, usize)> = (0..13).flat_map(|a| (a..13).map(move |b| (a, b))).collect();
-    let mut cells = vec![Cell::default(); pairs.len()];
-    if let Ok(old) = std::fs::read_to_string(out) { // resume
-        for (c, l) in cells.iter_mut().zip(old.lines().skip(1)) {
-            let v: Vec<u64> = l.split(',').skip(2).map(|x| x.parse().unwrap()).collect();
-            *c = Cell::from(&v);
+/// Distinguishes the random choices of each pairing. The first 13 strategies keep the numbers they had
+/// when the first results were made, so that adding a strategy never changes an existing pairing.
+fn salt(a: usize, b: usize) -> u64 {
+    (if b < 13 { (0..a).map(|i| 13 - i).sum::<usize>() + b - a } else { 1000 * b + a }) as u64
+}
+fn pairs() -> Vec<(usize, usize)> { (0..NAMES.len()).flat_map(|a| (a..NAMES.len()).map(move |b| (a, b))).collect() }
+
+/// 20 games of one pairing: 10 decks, each played from both seats.
+fn batch(d: &Data, cfg: &Config, plan: Plan, a: usize, b: usize, batch: u64, check: bool) -> Cell {
+    let mut c = Cell::default();
+    for g in 0..10 {
+        let deck = batch * 10 + g; // the same decks for every pairing and every set
+        for seat in 0..2 {
+            let s = if seat == 0 { [a, b] } else { [b, a] };
+            c.add(&play(d, cfg, &s, plan, deck, salt(a, b) * 2 + seat as u64 + 1, check, None), seat);
         }
-        assert!(cells.iter().all(|c| c.games == cells[0].games && c.games % 20 == 0), "saved results are uneven");
-        println!("resuming at {} games per pairing", cells[0].games);
     }
-    let save = |cells: &[Cell]| {
-        let mut s = String::from(HEAD);
-        for (c, (a, b)) in cells.iter().zip(&pairs) {
-            let n: Vec<String> = c.nums().iter().map(|x| x.to_string()).collect();
-            s.push_str(&format!("\n{},{},{}", NAMES[*a], NAMES[*b], n.join(",")));
-        }
-        s.push('\n');
-        std::fs::write(format!("{out}.tmp"), s).unwrap();
-        std::fs::rename(format!("{out}.tmp"), out).unwrap(); // never leaves a half-written file
-    };
+    c
+}
+
+type Saved = HashMap<(String, String), (Cell, String)>;
+fn load(path: &str) -> Saved {
+    let mut m = HashMap::new();
+    for l in std::fs::read_to_string(path).unwrap_or_default().lines().skip(1) {
+        let f: Vec<&str> = l.split(',').collect();
+        let v: Vec<u64> = f[2..25].iter().map(|x| x.parse().unwrap()).collect();
+        m.insert((f[0].into(), f[1].into()), (Cell::from(&v), f.get(25).unwrap_or(&"").to_string()));
+    }
+    m
+}
+fn save(out: &str, pairs: &[(usize, usize)], cells: &[Cell], keys: &[String]) {
+    let mut s = String::from(HEAD);
+    for ((c, (a, b)), k) in cells.iter().zip(pairs).zip(keys) {
+        let n: Vec<String> = c.nums().iter().map(|x| x.to_string()).collect();
+        s.push_str(&format!("\n{},{},{},{}", NAMES[*a], NAMES[*b], n.join(","), k));
+    }
+    s.push('\n');
+    std::fs::write(format!("{out}.tmp"), s).unwrap();
+    std::fs::rename(format!("{out}.tmp"), out).unwrap(); // never leaves a half-written file
+}
+
+/// Plays only what is missing: pairings whose fingerprint has changed start again, the others are topped up.
+fn run(d: &Data, cfg: &Config, set: &str, games: u64, out: &str, every: u64, check: bool) {
+    let (plan, pairs, old) = (plan_of(set), pairs(), load(out));
+    let keys: Vec<String> = pairs.iter().map(|&(a, b)| fingerprint::pair(cfg, set, a, b)).collect();
+    let mut cells: Vec<Cell> = pairs.iter().zip(&keys).map(|(&(a, b), k)| match old.get(&(NAMES[a].into(), NAMES[b].into())) {
+        Some((c, key)) if key == k => *c,
+        _ => Cell::default(),
+    }).collect();
+    let todo = cells.iter().filter(|c| c.games < games).count();
+    println!("{set}: {} pairings already have {games} games, {todo} to play", pairs.len() - todo);
+    if todo == 0 { return; }
     let threads = std::thread::available_parallelism().map(|n| n.get()).unwrap_or(1);
     let (start, mut last) = (Instant::now(), Instant::now());
-    while cells[0].games < games {
-        let batch = cells[0].games / 20;
+    loop {
+        let low = cells.iter().map(|c| c.games).min().unwrap(); // the pairings furthest behind go first
+        if low >= games { break; }
+        let work: Vec<usize> = (0..pairs.len()).filter(|&k| cells[k].games == low).collect();
         let next = AtomicUsize::new(0);
-        let fresh = Mutex::new(vec![Cell::default(); pairs.len()]);
+        let fresh = Mutex::new(vec![]);
         std::thread::scope(|sc| for _ in 0..threads { sc.spawn(|| loop {
-            let k = next.fetch_add(1, Ordering::Relaxed);
-            if k >= pairs.len() { break; }
-            let (a, b) = pairs[k];
-            let mut c = Cell::default();
-            for g in 0..10 {
-                let deck = batch * 10 + g; // the same decks for every pairing and every set
-                for seat in 0..2 {
-                    let s = if seat == 0 { [a, b] } else { [b, a] };
-                    c.add(&play(d, cfg, &s, plan, deck, (k * 2 + seat) as u64 + 1, check, None), seat);
-                }
-            }
-            fresh.lock().unwrap()[k] = c;
+            let i = next.fetch_add(1, Ordering::Relaxed);
+            if i >= work.len() { break; }
+            let (a, b) = pairs[work[i]];
+            let c = batch(d, cfg, plan, a, b, low / 20, check);
+            fresh.lock().unwrap().push((work[i], c));
         }); });
-        for (c, f) in cells.iter_mut().zip(fresh.into_inner().unwrap()) { c.merge(&f); }
-        if last.elapsed().as_secs() >= every { save(&cells); last = Instant::now();
-            println!("{set}: {} of {games} games per pairing after {} s", cells[0].games, start.elapsed().as_secs()); }
+        for (k, f) in fresh.into_inner().unwrap() { cells[k].merge(&f); }
+        if last.elapsed().as_secs() >= every { save(out, &pairs, &cells, &keys); last = Instant::now();
+            println!("{set}: at least {} of {games} games per pairing after {} s", low, start.elapsed().as_secs()); }
     }
-    save(&cells);
-    println!("{set}: finished, {} games per pairing, {:.1} s", cells[0].games, start.elapsed().as_secs_f64());
+    save(out, &pairs, &cells, &keys);
+    println!("{set}: finished, {games} games per pairing, {:.1} s", start.elapsed().as_secs_f64());
+}
+
+/// Replays saved pairings from the first game and checks that every number comes out the same.
+fn verify(d: &Data, cfg: &Config, set: &str, path: &str, which: &str) {
+    let old = load(path);
+    for w in which.split('+') {
+        let (x, y) = w.split_once(':').expect("use --pairs=Engine:Rush+Rush:Dragon");
+        let find = |n: &str| NAMES.iter().position(|m| *m == n).unwrap();
+        let (a, b) = (find(x).min(find(y)), find(x).max(find(y)));
+        let want = old[&(NAMES[a].to_string(), NAMES[b].to_string())].0;
+        let next = AtomicUsize::new(0);
+        let sum = Mutex::new(Cell::default());
+        std::thread::scope(|sc| for _ in 0..std::thread::available_parallelism().unwrap().get() { sc.spawn(|| loop {
+            let k = next.fetch_add(1, Ordering::Relaxed) as u64;
+            if k >= want.games / 20 { break; }
+            let c = batch(d, cfg, plan_of(set), a, b, k, false);
+            sum.lock().unwrap().merge(&c);
+        }); });
+        let same = sum.into_inner().unwrap().nums() == want.nums();
+        println!("{set} {} v {}: {} games, {}", NAMES[a], NAMES[b], want.games, if same { "identical" } else { "DIFFERENT" });
+        assert!(same);
+    }
 }
 
 fn main() {
@@ -224,10 +271,20 @@ fn main() {
     let cfg = Config::load(&get("config", "config"));
     let set = get("set", "S1");
     match args.first().map(|s| s.as_str()) {
-        Some("run4") => four::run(&d, &cfg, &set, get("games", "1000").parse().unwrap(), &get("out", "results.csv"),
+        Some("run") if get("players", "2") == "4" => four::run(&d, &cfg, &set, get("games", "1000").parse().unwrap(), &get("out", "results.csv"),
             get("every", "300").parse().unwrap(), get("check", "no") == "yes"),
         Some("run") => run(&d, &cfg, &set, get("games", "1000").parse().unwrap(), &get("out", "results.csv"),
             get("every", "300").parse().unwrap(), get("check", "no") == "yes"),
+        Some("verify") => verify(&d, &cfg, &set, &get("out", "results.csv"), &get("pairs", "Engine:Rush")),
+        // Marks results as made by the current rules and weights. Only for results checked with `verify`.
+        Some("stamp") if get("players", "2") == "4" => four::stamp(&cfg, &set, &get("out", "results.csv")),
+        Some("stamp") => {
+            let (out, p) = (get("out", "results.csv"), pairs());
+            let old = load(&out);
+            let cells: Vec<Cell> = p.iter().map(|&(a, b)| old[&(NAMES[a].to_string(), NAMES[b].to_string())].0).collect();
+            let keys: Vec<String> = p.iter().map(|&(a, b)| fingerprint::pair(&cfg, &set, a, b)).collect();
+            save(&out, &p, &cells, &keys);
+        }
         Some("log") => {
             let find = |n: String| NAMES.iter().position(|x| x.eq_ignore_ascii_case(&n)).unwrap_or_else(|| panic!("no strategy called {n}"));
             let mut s = vec![find(get("a", "Engine")), find(get("b", "Rush"))];
@@ -237,7 +294,7 @@ fn main() {
             play(&d, &cfg, &s, plan_of(&set), deck, 1, true, Some(&mut l));
             println!("{l}");
         }
-        _ => println!("s-sim run --set=S1 --games=1000 --out=results.csv --every=300 [--check=yes]\ns-sim run4 (same options, four players)\ns-sim log --a=Engine --b=Rush --set=S2 --deck=1"),
+        _ => println!("splendor run --players=2 --set=S1 --games=1000 --out=results.csv --every=300 [--check=yes]\nsplendor log --a=Engine --b=Rush --set=S2 --deck=1\nsplendor verify --set=S1 --out=S1.csv --pairs=Engine:Rush"),
     }
 }
 
@@ -304,6 +361,26 @@ mod tests {
         let d = Data::load();
         let t = Table::deal(&d, 4, &mut Rng::new(1));
         assert_eq!((t.st.sup, t.st.nobles.iter().filter(|&&n| n != NONE).count()), ([7, 7, 7, 7, 7, 5], 5));
+    }
+    #[test]
+    fn salts_match_the_first_results() {
+        for (k, (a, b)) in (0..13).flat_map(|a| (a..13).map(move |b| (a, b))).enumerate() { assert_eq!(salt(a, b), k as u64); }
+    }
+    /// Saved results stay valid only while the same game plays out the same way. If this fails and you meant
+    /// to change the play, raise VERSION in fingerprint.rs and run `UPDATE_GOLDEN=1 cargo test --release golden`.
+    #[test]
+    fn golden_games_are_unchanged() {
+        let (d, cfg) = (Data::load(), Config::load("golden")); // its own weights, so tuning config/ is not a code change
+        let mut text = String::new();
+        for set in ["S1", "S2", "R1", "R2"] { for (a, b) in pairs() {
+            let o = play(&d, &cfg, &[a, b], plan_of(set), (a * 13 + b) as u64, 7, false, None);
+            text.push_str(&format!("{set}{a}{b}{:?}{}{:?}", o.winner, o.rounds, o.key));
+        }}
+        for t in four::tables() {
+            let o = play(&d, &cfg, &t, plan_of("S2"), t[0] as u64, 7, false, None);
+            text.push_str(&format!("{:?}{}{:?}", o.winner, o.rounds, o.key));
+        }
+        fingerprint::check_golden(&fingerprint::hash(&text));
     }
     #[test]
     fn games_audit_and_repeat() {

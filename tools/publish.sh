@@ -1,24 +1,25 @@
 #!/usr/bin/env bash
-# Runs one set and pushes its table to the results branch as it goes.
-# usage: tools/publish.sh SET GAMES RESUME(yes|no) [SECONDS] [PLAYERS 2|4]
+# Runs one set of one game and pushes its table to the results branch as it goes. Saved pairings that are
+# still valid are kept, so only what is missing gets played.
+# usage: tools/publish.sh GAME VARIANT SET GAMES TABLES SECONDS [arguments for the game]
 set -euo pipefail
-look=$1 games=$2 resume=$3 every=${4:-300} players=${5:-2}
-if [ "$players" = 4 ]; then set_name=P4-$look mode=run4 tables=tables4.py; else set_name=$look mode=run tables=tables.py; fi
-root=$(pwd) out=$(mktemp -d) tree=$(mktemp -d)/results
+game=$1 variant=$2 set_name=$3 games=$4 tables=$5 every=$6; shift 6
+root=$(pwd) out=$(mktemp -d) tree=$(mktemp -d)/results where=$game/$variant
 git fetch -q origin results
 git worktree add -q --detach "$tree" origin/results
+mkdir -p "$tree/$where"
 csv="$out/$set_name.csv"
-if [ "$resume" = yes ] && [ -f "$tree/$set_name.csv" ]; then cp "$tree/$set_name.csv" "$csv"; fi
+if [ -f "$tree/$where/$set_name.csv" ]; then cp "$tree/$where/$set_name.csv" "$csv"; fi
 
 push() {
   [ -f "$csv" ] || return 0
-  cp "$csv" "$tree/$set_name.csv"
-  python3 "$root/tools/$tables" "$tree/$set_name.csv" "$look"
+  cp "$csv" "$tree/$where/$set_name.csv"
+  python3 "$root/games/$game/$tables" "$tree/$where/$set_name.csv" "$set_name"
   cd "$tree"
-  git add "$set_name".*
+  git add "$where/$set_name".*
   if ! git diff --cached --quiet; then
-    git commit -qm "$set_name: $(grep -o '[0-9,]* \(games\|meetings\) per pair[a-z]*' "$set_name.md" | head -1)"
-    # The five sets push to the same branch, so another may get in first.
+    git commit -qm "$where $set_name: $(grep -o '[0-9,]* \(games\|meetings\) per pair[a-z]*' "$where/$set_name.md" | head -1)"
+    # Several sets push to the same branch, so another may get in first.
     for try in 1 2 3 4 5 6; do
       if git push -q origin HEAD:results; then break; fi
       if [ "$try" = 6 ]; then echo "could not push this update; the next one will include it"; break; fi
@@ -28,8 +29,10 @@ push() {
   cd "$root"
 }
 
-"$root/target/release/s-sim" "$mode" --set="$look" --games="$games" --out="$csv" --every="$every" &
+cd "games/$game"
+"./target/release/$game" run --set="$set_name" --games="$games" --out="$csv" --every="$every" "$@" &
 sim=$!
+cd "$root"
 while kill -0 "$sim" 2>/dev/null; do
   for _ in $(seq "$every"); do kill -0 "$sim" 2>/dev/null || break; sleep 1; done
   push
@@ -37,4 +40,4 @@ done
 wait "$sim"
 push
 git fetch -q origin results
-cmp "$csv" <(git show "origin/results:$set_name.csv") # fail loudly if the final table did not arrive
+cmp "$csv" <(git show "origin/results:$where/$set_name.csv") # fail loudly if the final table did not arrive

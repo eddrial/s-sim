@@ -1,68 +1,76 @@
 name: Simulate
+run-name: ${{ inputs.game }}, ${{ inputs.variant }}, ${{ inputs.sets }}, ${{ inputs.games }} games
 on:
   workflow_dispatch:
     inputs:
-      players:
-        description: Players at the table
+      game:
+        description: Game
         type: choice
-        options: ["2", "4"]
-        default: "4"
+        options: [burgundy, splendor]
       games:
-        description: Games per pairing, or meetings per pair with 4 players (a multiple of 20)
-        default: "10000"
-      resume:
-        description: Continue the last run? Only if weights and code are unchanged
-        type: choice
-        options: ["no", "yes"]
-        default: "no"
+        description: Games per pairing (a multiple of 20). Saved games count, so only the missing ones are played
+        default: "1000"
+      variant:
+        description: "all, or one of: 2p/board1, 2p/board8 (burgundy); 2p, 4p (splendor)"
+        default: all
+      sets:
+        description: all, or some, such as S1 R1
+        default: all
 permissions:
   contents: write
 concurrency:
-  group: simulate-${{ inputs.players }}
+  group: simulate-${{ inputs.game }}
 jobs:
   prepare:
     runs-on: ubuntu-latest
+    outputs:
+      jobs: ${{ steps.jobs.outputs.jobs }}
     steps:
       - uses: actions/checkout@v4
-      - name: Create the results branch, or add the 4-player links to it
+      - id: jobs
+        env:
+          GAME: ${{ inputs.game }}
+          VARIANT: ${{ inputs.variant }}
+          SETS: ${{ inputs.sets }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ! git ls-remote --exit-code --heads origin results; then
-            git switch --orphan results
-            printf '# Results\n\nUpdated every 5 minutes during a run.\n\n- [S1](S1.md): one turn ahead\n- [S2](S2.md): us-us\n- [S3](S3.md): us-us-us\n- [R1](R1.md): us-them-us\n- [R2](R2.md): us-them-us-them-us\n' > README.md
-            git add README.md
-            git commit -qm "Start results branch"
-            git push origin results
-          fi
-          git fetch origin results
-          git switch --detach -f origin/results
-          if ! grep -q P4-S1 README.md; then
-            printf '\n## 4 players\n\n- [S1](P4-S1.md)\n- [S2](P4-S2.md)\n- [S3](P4-S3.md)\n- [R1](P4-R1.md)\n- [R2](P4-R2.md)\n' >> README.md
-            git commit -qam "Link the 4-player tables"
-            for try in 1 2 3 4 5; do
-              git push origin HEAD:results && break
-              git fetch origin results && git rebase origin/results
-            done
-          fi
+          jobs=$(python3 tools/jobs.py "$GAME" "$VARIANT" "$SETS")
+          echo "jobs=$jobs" >> "$GITHUB_OUTPUT"
+      - name: Test
+        working-directory: games/${{ inputs.game }}
+        run: cargo test --release
   simulate:
     needs: prepare
     runs-on: ubuntu-latest
     timeout-minutes: 350
     strategy:
       fail-fast: false
-      matrix:
-        set: [S1, S2, S3, R1, R2]
+      matrix: ${{ fromJson(needs.prepare.outputs.jobs) }}
     steps:
       - uses: actions/checkout@v4
-      - run: cargo test --release
-      - run: cargo build --release
+      - name: Build
+        working-directory: games/${{ inputs.game }}
+        run: cargo build --release
       - name: Play and publish
         env:
+          GAME: ${{ inputs.game }}
           GAMES: ${{ inputs.games }}
-          RESUME: ${{ inputs.resume }}
-          PLAYERS: ${{ inputs.players }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          tools/publish.sh "${{ matrix.set }}" "$GAMES" "$RESUME" 300 "$PLAYERS"
+          tools/publish.sh "$GAME" "${{ matrix.variant }}" "${{ matrix.set }}" "$GAMES" "${{ matrix.tables }}" 300 ${{ matrix.args }}
+  index:
+    needs: simulate
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update the front page of the results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch -q origin results
+          git worktree add -q --detach ../results origin/results
+          python3 tools/index.py ../results
+          cd ../results
+          git add README.md
+          git diff --cached --quiet || { git commit -qm "Update the front page"; git push -q origin HEAD:results; }

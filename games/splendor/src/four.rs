@@ -26,8 +26,8 @@ impl Totals {
     }
     /// Meetings per pair. A strategy plays 16 games a batch and meets each rival in 4 of them.
     fn met(&self) -> u64 { self.me[0][0] / 4 }
-    fn save(&self, out: &str) {
-        let mut s = format!("{HEAD}\n");
+    fn save(&self, out: &str, key: &str) {
+        let mut s = format!("{HEAD}\nkey,{key},\n");
         for a in 0..13 {
             let v: Vec<String> = self.me[a].iter().map(|x| x.to_string()).collect();
             s.push_str(&format!("player,{},,{}\n", NAMES[a], v.join(",")));
@@ -38,25 +38,29 @@ impl Totals {
         std::fs::write(format!("{out}.tmp"), s).unwrap();
         std::fs::rename(format!("{out}.tmp"), out).unwrap();
     }
-    fn load(out: &str) -> Option<Totals> {
+    /// Saved totals and their fingerprint.
+    fn load(out: &str) -> Option<(Totals, String)> {
         let text = std::fs::read_to_string(out).ok()?;
         let find = |n: &str| NAMES.iter().position(|x| *x == n).unwrap();
-        let mut t = Totals::new();
+        let (mut t, mut key) = (Totals::new(), String::new());
         for l in text.lines().skip(1) {
             let f: Vec<&str> = l.split(',').collect();
             let n = |i: usize| f[i].parse::<u64>().unwrap();
-            if f[0] == "player" { for i in 0..STATS { t.me[find(f[1])][i] = n(3 + i); } }
+            if f[0] == "key" { key = f[1].into(); }
+            else if f[0] == "player" { for i in 0..STATS { t.me[find(f[1])][i] = n(3 + i); } }
             else { t.ahead[find(f[1])][find(f[2])] = n(4); t.ahead[find(f[2])][find(f[1])] = n(5); }
         }
-        Some(t)
+        Some((t, key))
     }
 }
 
 /// `games` counts meetings per pair, a multiple of 4.
 pub fn run(d: &Data, cfg: &Config, set: &str, games: u64, out: &str, every: u64, check: bool) {
     let (plan, base) = (plan_of(set), tables());
-    let mut all = Totals::load(out).unwrap_or_else(Totals::new);
-    if all.met() > 0 { println!("resuming at {} meetings per pair", all.met()); }
+    let key = crate::fingerprint::four(cfg, set);
+    let mut all = match Totals::load(out) { Some((t, k)) if k == key => t, _ => Totals::new() };
+    println!("4 players, {set}: {} of {games} meetings per pair already saved", all.met());
+    if all.met() >= games { return; }
     let threads = std::thread::available_parallelism().map(|n| n.get()).unwrap_or(1);
     let (start, mut last) = (Instant::now(), Instant::now());
     const ROUND: usize = 5; // batches handed out at once, so that processors are not left idle
@@ -93,9 +97,13 @@ pub fn run(d: &Data, cfg: &Config, set: &str, games: u64, out: &str, every: u64,
             fresh.lock().unwrap().merge(&mine);
         }); });
         all.merge(&fresh.into_inner().unwrap());
-        if last.elapsed().as_secs() >= every { all.save(out); last = Instant::now();
+        if last.elapsed().as_secs() >= every { all.save(out, &key); last = Instant::now();
             println!("4 players, {set}: {} of {games} meetings per pair after {} s", all.met(), start.elapsed().as_secs()); }
     }
-    all.save(out);
+    all.save(out, &key);
     println!("4 players, {set}: finished, {} meetings per pair, {:.1} s", all.met(), start.elapsed().as_secs_f64());
+}
+
+pub fn stamp(cfg: &Config, set: &str, out: &str) {
+    Totals::load(out).unwrap().0.save(out, &crate::fingerprint::four(cfg, set));
 }

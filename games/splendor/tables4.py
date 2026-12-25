@@ -1,7 +1,10 @@
 """Four-player results page: python3 tools/tables4.py results/P4-S1.csv S1"""
 import math, sys
 from pathlib import Path
-from tables import ABOUT, heatmap
+
+sys.path.insert(0, str(Path(__file__).parents[2] / "tools"))
+from heatmap import heatmap
+from tables import ABOUT
 
 STATS = ["games", "wins", "draws", "stalls", "rounds", "l1", "l2", "l3", "reserves", "over2", "blind",
          "nobles", "points", "seat1", "seat2", "seat3", "seat4"]
@@ -11,6 +14,8 @@ def load(path):
     me, ahead, met = {}, {}, 0
     for line in Path(path).read_text().splitlines()[1:]:
         f = line.split(",")
+        if f[0] == "key":
+            continue
         if f[0] == "player":
             me[f[1]] = dict(zip(STATS, map(int, f[3:])))
         else:
