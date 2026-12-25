@@ -1,0 +1,16 @@
+# 1 is neutral for the first six columns: 2 means "treat these points as worth double while planning".
+# The last seven are extra points per tile of that colour placed, and the share of the rival's best tile that counts against you.
+name,livestock,goods,size,early,colour,resources,castle,ship,pasture,mine,monastery,building,block
+Random,0,0,0,0,0,0,0,0,0,0,0,0,0
+Opportunist,1,1,1,1,1,1,0,0,0,0,0,0,0
+Sprinter,1,1,0.8,1.8,1,1,0,0,0,0,0,0,0
+Landowner,1,1,1.8,0.6,1,1,0,0,0,0,0,0,0
+Shepherd,1.6,1,1,1,1,1,0,0,3,0,0,0,0
+Merchant,1,1.6,1,1,1,1,0,3,0,0,0,0,0
+Miner,1,1,1,1,1,1.4,0,0,0,4,0,0,0
+Builder,1,1,1,1,1,1,0,0,0,0,0,2.5,0
+Castellan,1,1,1,1,1,1,4,0,0,0,0,0,0
+Scholar,1,1,1,1,1,1,0,0,0,0,3,0,0
+Collector,1,1,1,1,2.5,1,0,0,0,0,0,0,0
+Blocker,1,1,1,1,1,1,0,0,0,0,0,0,0.5
+Adapter (level),1,1,1,1,1,1,0,0,0,0,0,0,0

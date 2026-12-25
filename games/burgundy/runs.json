@@ -1,0 +1,4 @@
+[
+  {"variant": "2p/board1", "args": "--board=1", "tables": "tables.py", "sets": ["S1", "S2", "R1"]},
+  {"variant": "2p/board8", "args": "--board=8", "tables": "tables.py", "sets": ["S1", "S2", "R1"]}
+]

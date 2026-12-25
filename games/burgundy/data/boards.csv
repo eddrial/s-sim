@@ -1,0 +1,6 @@
+# Colours of the 37 spaces, row by row from the top: C castle, S ship, A livestock, M mine, K monastery, B building.
+# The dice row is the same on every duchy. Numbering is that of the 2019 edition.
+name,rows
+dice,6543 21654 543123 6126541 254312 61256 3413
+1,ACCK AACKB AABKBB SSSCSSS BBMBBA BMKBB MKKB
+8,BBSB SCKCB BKMKKS BAKMAKB SAAAMB BCACS BSBB

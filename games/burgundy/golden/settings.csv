@@ -1,0 +1,19 @@
+name,value
+# points one ordinary action is worth in mid-game
+action,4
+# extra worth of a worker and a silver over their end-of-game value, while there is time to use them
+worker,0.33
+silver,1
+# share of a reserved tile's worth counted before it is placed
+reserve,0.37
+# weight of an unfinished region's points, before the discount for how much is missing
+progress,1.05
+# point gap at which Adapter changes style
+adapter_gap,15
+# positions kept at each step inside a turn: for the turn being played, and for imagined later turns
+beam,8
+inner_beam,3
+# finished turns that are followed further ahead in S2 and R1
+follow,5
+# dice rolls imagined for each of them
+rolls,4
