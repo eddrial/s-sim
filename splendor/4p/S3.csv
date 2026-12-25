@@ -1,4 +1,5 @@
 kind,a,b,games,wins_or_a_ahead,draws_or_b_ahead,stalls,rounds,l1,l2,l3,reserves,over2,blind,nobles,points,win_seat1,win_seat2,win_seat3,win_seat4
+key,b39987a41c87db8b,
 player,Random,,40000,0,219,1,992905,160519,24723,479,147896,40000,29307,8,49760,0,0,0,0
 player,Opportunist,,40000,4042,302,0,952341,497930,93424,6415,1997,0,0,48917,339841,1029,1065,954,994
 player,Engine,,40000,3579,331,0,950765,381576,97078,17647,133894,33526,0,29192,336116,974,875,877,853
